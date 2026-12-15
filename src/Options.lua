@@ -652,7 +652,13 @@ local function BuildAppearance(panel)
 			if ns.RefreshPlacing then ns.RefreshPlacing(); end
 		end);
 	controls[#controls + 1] = scaleSlider;
-	y = afterScale - 8;
+	y = afterScale - 4;
+
+	local tiltSlider, afterTilt = Slider(panel, "randomTilt", "Random tilt angle",
+		"Tilt floating text and images at a random angle up to +/- this many degrees (0 = straight).",
+		0, 35, 1, "%d deg", y);
+	controls[#controls + 1] = tiltSlider;
+	y = afterTilt - 8;
 
 	local outLabel = Text(panel, "GameFontHighlight", "Outline style");
 	outLabel:SetPoint("TOPLEFT", 14, y - 4);
@@ -689,6 +695,7 @@ local function BuildAppearance(panel)
 		ns.db.fontOverride = "pack";
 		ns.db.fontScale = 1.0;
 		ns.db.outlineOverride = "pack";
+		ns.db.randomTilt = 12;
 		panel.Refresh();
 		if ns.UpdateCounter then ns.UpdateCounter(); end
 		if ns.RefreshPlacing then ns.RefreshPlacing(); end

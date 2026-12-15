@@ -65,6 +65,7 @@ function ns.GetStyle(packId, actionId)
 		iconSize = raw.iconSize or 64,
 		flipbook = raw.flipbook,
 		accentIcon = raw.accentIcon,
+		maxTilt = raw.maxTilt,
 		texts = (act and act.texts) or { "CRIT!" },
 	};
 end
@@ -74,6 +75,9 @@ local function OnUpdate(self, elapsed)
 	local style = self.style;
 	local lifetime = self.lifetime;
 	if self.age >= lifetime then
+		if self.pivot and self.pivot.rotGroup then
+			self.pivot.rotGroup:Stop();
+		end
 		self:Hide();
 		return;
 	end
@@ -98,18 +102,21 @@ local function CreatePopup()
 	f:SetSize(360, 100);
 	f:Hide();
 
-	f.text = f:CreateFontString(nil, "OVERLAY");
+	f.pivot = CreateFrame("Frame", nil, f);
+	f.pivot:SetAllPoints();
+
+	f.text = f.pivot:CreateFontString(nil, "OVERLAY");
 	f.text:SetPoint("CENTER");
 
-	f.accent = f:CreateTexture(nil, "OVERLAY");
+	f.accent = f.pivot:CreateTexture(nil, "OVERLAY");
 	f.accent:SetSize(22, 22);
 	f.accent:SetPoint("LEFT", f.text, "RIGHT", 6, 8);
 
-	f.icon = f:CreateTexture(nil, "OVERLAY");
+	f.icon = f.pivot:CreateTexture(nil, "OVERLAY");
 	f.icon:SetSize(64, 64);
 	f.icon:SetPoint("CENTER");
 
-	f.count = f:CreateFontString(nil, "OVERLAY");
+	f.count = f.pivot:CreateFontString(nil, "OVERLAY");
 
 	f:SetScript("OnUpdate", OnUpdate);
 	return f;
@@ -203,6 +210,10 @@ function ns.ShowPopup(opts)
 		f.count:SetTextColor(color[1], color[2], color[3]);
 	end
 
+	local angle = (style.maxTilt == 0) and 0 or (ns.RandomTiltAngle and ns.RandomTiltAngle(1.0) or 0);
 	OnUpdate(f, 0);
 	f:Show();
+	if ns.SetFrameAngle then
+		ns.SetFrameAngle(f.pivot, angle, (f.lifetime or 3) + 5);
+	end
 end

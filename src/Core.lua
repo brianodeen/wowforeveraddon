@@ -124,6 +124,42 @@ function ns.SafeSetFont(fs, fontPath, size, outline)
 	end
 end
 
+function ns.SetFrameAngle(pivot, degrees, holdSeconds)
+	if not pivot then
+		return;
+	end
+	if not pivot.rotGroup then
+		pivot.rotGroup = pivot:CreateAnimationGroup();
+		pivot.rotAnim = pivot.rotGroup:CreateAnimation("Rotation");
+		pivot.rotAnim:SetOrigin("CENTER", 0, 0);
+		pivot.rotAnim:SetOrder(1);
+		pivot.rotAnim:SetDuration(0.01);
+	end
+	pivot.rotGroup:Stop();
+	if degrees and math.abs(degrees) > 0.05 then
+		pivot.rotAnim:SetDegrees(degrees);
+		pivot.rotAnim:SetEndDelay(holdSeconds or 30);
+		pivot.rotGroup:Play();
+	end
+end
+
+local lastTiltAngle = 0;
+function ns.RandomTiltAngle(scaleFactor)
+	local maxDeg = (db and db.randomTilt) or 0;
+	maxDeg = maxDeg * (scaleFactor or 1.0);
+	if maxDeg <= 0.05 then
+		return 0;
+	end
+	local limit = math.floor(maxDeg * 10 + 0.5);
+	local deg = math.random(-limit, limit) / 10;
+	if maxDeg >= 4 and (math.abs(deg) < 1.5 or math.abs(deg - lastTiltAngle) < 2.0) then
+		local sign = lastTiltAngle > 0 and -1 or 1;
+		deg = sign * (math.random(math.max(15, math.floor(limit * 0.35)), limit) / 10);
+	end
+	lastTiltAngle = deg;
+	return deg;
+end
+
 function ns.FormatCount(n)
 	local s, k = tostring(math.floor(n or 0)), 1;
 	while k > 0 do
@@ -831,6 +867,7 @@ local function InitSavedVariables()
 		fontOverride = "pack",
 		fontScale = 1.0,
 		outlineOverride = "pack",
+		randomTilt = 12,
 		muteNewClips = false,
 	};
 

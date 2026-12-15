@@ -77,6 +77,9 @@ local function OnUpdate(self, elapsed)
 	end
 
 	if not self.leaving and not (ns.db and ns.db.bubbles) then
+		if self.pivot and self.pivot.rotGroup then
+			self.pivot.rotGroup:Stop();
+		end
 		self:Hide();
 		return;
 	end
@@ -85,6 +88,9 @@ local function OnUpdate(self, elapsed)
 	if self.leaving then
 		local t = self.age / SHRINK;
 		if t >= 1.0 then
+			if self.pivot and self.pivot.rotGroup then
+				self.pivot.rotGroup:Stop();
+			end
 			self:Hide();
 			return;
 		end
@@ -111,15 +117,18 @@ local function CreateStreakFrame()
 	f:SetSize(128, 128);
 	f:Hide();
 
-	f.icon = f:CreateTexture(nil, "ARTWORK");
+	f.pivot = CreateFrame("Frame", nil, f);
+	f.pivot:SetAllPoints();
+
+	f.icon = f.pivot:CreateTexture(nil, "ARTWORK");
 	f.icon:SetAllPoints();
 
-	f.glowIcon = f:CreateTexture(nil, "OVERLAY");
+	f.glowIcon = f.pivot:CreateTexture(nil, "OVERLAY");
 	f.glowIcon:SetAllPoints();
 	f.glowIcon:SetBlendMode("ADD");
 	f.glowIcon:Hide();
 
-	f.label = f:CreateFontString(nil, "OVERLAY");
+	f.label = f.pivot:CreateFontString(nil, "OVERLAY");
 	f.label:SetPoint("CENTER");
 
 	f:SetScript("OnUpdate", OnUpdate);
@@ -172,6 +181,9 @@ local function ShowVisual()
 	end
 
 	streakFrame:Show();
+	if ns.SetFrameAngle and ns.RandomTiltAngle then
+		ns.SetFrameAngle(streakFrame.pivot, ns.RandomTiltAngle(0.75), 3600);
+	end
 end
 
 local function PlayLoopSong()
@@ -238,6 +250,9 @@ local function FeedStreak(now)
 	lastCritTime = now;
 	if streakFrame and streakFrame:IsShown() and not streakFrame.leaving then
 		streakFrame.kick = KICK;
+		if ns.SetFrameAngle and ns.RandomTiltAngle then
+			ns.SetFrameAngle(streakFrame.pivot, ns.RandomTiltAngle(0.75), 3600);
+		end
 	elseif ns.db and ns.db.bubbles then
 		ShowVisual();
 	end
