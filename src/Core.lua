@@ -831,7 +831,7 @@ local function InitSavedVariables()
 		fontOverride = "pack",
 		fontScale = 1.0,
 		outlineOverride = "pack",
-		muteNewClips = true,
+		muteNewClips = false,
 	};
 
 	for k, v in pairs(defaults) do
@@ -851,6 +851,35 @@ local function InitSavedVariables()
 	db.tankUse = db.tankUse or {};
 	db.critCounts = db.critCounts or {};
 	db.bestCrits = db.bestCrits or {};
+	db.knownPacks = db.knownPacks or {};
+
+	-- One-time fix for packs whose entire clip set was auto-muted by muteNewClips on update.
+	if not db.packMuteFixApplied then
+		db.packMuteFixApplied = true;
+		db.muteNewClips = false;
+		for _, pack in ipairs(M.packs or {}) do
+			local total, muted = 0, 0;
+			for _, act in pairs(pack.actions or {}) do
+				for _, clip in ipairs(act.clips or {}) do
+					if clip.enabledByDefault ~= false then
+						total = total + 1;
+						if db.muted[clip.id] then
+							muted = muted + 1;
+						end
+					end
+				end
+			end
+			if total > 0 and muted == total then
+				for _, act in pairs(pack.actions or {}) do
+					for _, clip in ipairs(act.clips or {}) do
+						if clip.enabledByDefault ~= false then
+							db.muted[clip.id] = nil;
+						end
+					end
+				end
+			end
+		end
+	end
 
 	-- Group defaults once per group
 	for _, pack in ipairs(M.packs or {}) do
@@ -862,10 +891,12 @@ local function InitSavedVariables()
 		end
 	end
 
-	-- Track newly added clips across addon updates
+	-- Track newly added clips across addon updates (never auto-mute brand-new packs)
 	local firstRun = db.knownClips == nil;
 	db.knownClips = db.knownClips or {};
 	for _, pack in ipairs(M.packs or {}) do
+		local isNewPack = not db.knownPacks[pack.id];
+		db.knownPacks[pack.id] = true;
 		for actionId, act in pairs(pack.actions or {}) do
 			for _, clip in ipairs(act.clips or {}) do
 				if clip.enabledByDefault == false and not db.mutedDefaults[clip.id] then
@@ -874,7 +905,7 @@ local function InitSavedVariables()
 				end
 				if not db.knownClips[clip.id] then
 					db.knownClips[clip.id] = true;
-					if not firstRun then
+					if not firstRun and not isNewPack then
 						newClips[clip.id] = true;
 						if actionId ~= "small" then
 							newCount = newCount + 1;
