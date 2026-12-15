@@ -74,7 +74,7 @@ function ns.UpdateCounter()
 	local pack = ns.GetPack(packId);
 	local accent = (pack and pack.accentColor) or style.color or { 1.0, 0.78, 0.25 };
 
-	counterFrame.main:SetFont(style.fontPath, 18, "OUTLINE");
+	ns.SafeSetFont(counterFrame.main, style.fontPath, 18, "OUTLINE");
 	counterFrame.main:SetTextColor(accent[1], accent[2], accent[3]);
 
 	local session, total, _, best = ns.CritCounts();

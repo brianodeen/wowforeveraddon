@@ -46,7 +46,7 @@ local function DressHolder(f)
 		w, h = sz, sz;
 	else
 		local sample = (style.texts and style.texts[1]) or ns.SPOT_LABELS[f.spot] or "TEXT";
-		f.text:SetFont(style.fontPath, math.max(12, math.floor(style.fontSize * (style.scale or 1) + 0.5)), style.outline);
+		ns.SafeSetFont(f.text, style.fontPath, math.max(12, math.floor(style.fontSize * (style.scale or 1) + 0.5)), style.outline);
 		f.text:SetShadowColor(style.shadowColor[1], style.shadowColor[2], style.shadowColor[3], style.shadowColor[4] or 1);
 		f.text:SetShadowOffset(style.shadowOffset[1] or 0, style.shadowOffset[2] or -2);
 		f.text:SetText(sample);

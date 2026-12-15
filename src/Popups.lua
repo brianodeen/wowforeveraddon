@@ -178,7 +178,7 @@ function ns.ShowPopup(opts)
 			f.icon:SetTexCoord(0, 1, 0, 1);
 		end
 	else
-		f.text:SetFont(style.fontPath, style.fontSize, style.outline);
+		ns.SafeSetFont(f.text, style.fontPath, style.fontSize, style.outline);
 		f.text:SetShadowColor(style.shadowColor[1], style.shadowColor[2], style.shadowColor[3], style.shadowColor[4] or 1);
 		f.text:SetShadowOffset(style.shadowOffset[1] or 0, style.shadowOffset[2] or -2);
 		f.text:SetText(opts.text or PickCaption(style, clip));
@@ -194,7 +194,7 @@ function ns.ShowPopup(opts)
 
 	f.count:SetShown(opts.count ~= nil);
 	if opts.count then
-		f.count:SetFont(style.fontPath, COUNT_SIZE, "OUTLINE");
+		ns.SafeSetFont(f.count, style.fontPath, COUNT_SIZE, "OUTLINE");
 		f.count:SetShadowColor(0, 0, 0, 1);
 		f.count:SetShadowOffset(0, -1);
 		f.count:ClearAllPoints();

@@ -228,7 +228,10 @@ local function BuildGeneral(panel)
 		for _, b in ipairs(chButtons) do
 			local on = b.ch == ns.db.channel;
 			b:SetEnabled(not on);
-			b:GetFontString():SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
+			local fs = b:GetFontString();
+			if fs then
+				fs:SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
+			end
 		end
 	end };
 	for i, ch in ipairs(CHANNELS) do
@@ -246,7 +249,7 @@ local function BuildGeneral(panel)
 	-- Sound pack selector
 	local packs = M.packs or {};
 	if #packs > 1 then
-		local pLabel = Text(panel, "GameFontHighlight", "Sound pack");
+		local pLabel = Text(panel, "GameFontHighlight", "Theme / Pack");
 		pLabel:SetPoint("TOPLEFT", 14, y - 4);
 		local choices = {};
 		for _, p in ipairs(packs) do
@@ -259,7 +262,10 @@ local function BuildGeneral(panel)
 			for _, b in ipairs(pButtons) do
 				local on = b.packId == ns.db.pack;
 				b:SetEnabled(not on);
-				b:GetFontString():SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
+				local fs = b:GetFontString();
+				if fs then
+					fs:SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
+				end
 			end
 		end };
 		local perRow = 5;
@@ -484,7 +490,10 @@ local function BuildSounds(panel)
 		for _, b in ipairs(tabs) do
 			local on = b.kind == currentKind;
 			b:SetEnabled(not on);
-			b:GetFontString():SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
+			local fs = b:GetFontString();
+			if fs then
+				fs:SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
+			end
 		end
 
 		currentEntries = ns.GetClips(currentKind);
@@ -607,7 +616,10 @@ local function BuildAppearance(panel)
 		for _, b in ipairs(fontButtons) do
 			local on = b.fontId == ns.db.fontOverride;
 			b:SetEnabled(not on);
-			b:GetFontString():SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
+			local fs = b:GetFontString();
+			if fs then
+				fs:SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
+			end
 		end
 	end };
 
@@ -623,8 +635,9 @@ local function BuildAppearance(panel)
 		b.fontId = f.id;
 		b:SetPoint("TOPLEFT", 12 + col * 292, y - rowIdx * 28);
 		if f.path then
-			b.sample = Text(panel, "GameFontHighlightSmall", "Abc 123");
-			b.sample:SetFont(f.path, 12, "OUTLINE");
+			b.sample = Text(panel, "GameFontHighlightSmall");
+			ns.SafeSetFont(b.sample, f.path, 12, "OUTLINE");
+			b.sample:SetText("Abc 123");
 			b.sample:SetPoint("RIGHT", b, "RIGHT", -8, 0);
 		end
 		fontButtons[i] = b;
@@ -648,7 +661,10 @@ local function BuildAppearance(panel)
 		for _, b in ipairs(outButtons) do
 			local on = b.outlineId == ns.db.outlineOverride;
 			b:SetEnabled(not on);
-			b:GetFontString():SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
+			local fs = b:GetFontString();
+			if fs then
+				fs:SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
+			end
 		end
 	end };
 	for i, o in ipairs(OUTLINES) do
@@ -690,16 +706,6 @@ end
 
 local function SelectTab(key)
 	window.selected = key;
-	for k, p in pairs(window.panels) do
-		if k == key then
-			p:Show();
-			if p.Refresh then
-				p.Refresh();
-			end
-		else
-			p:Hide();
-		end
-	end
 	for _, tab in ipairs(window.tabs) do
 		local active = tab.key == key;
 		if tab.isTopTab and PanelTemplates_SelectTab and PanelTemplates_DeselectTab then
@@ -711,6 +717,13 @@ local function SelectTab(key)
 		else
 			tab:SetEnabled(not active);
 		end
+		if window.panels[tab.key] then
+			window.panels[tab.key]:SetShown(active);
+		end
+	end
+	local p = window.panels[key];
+	if p and p.Refresh then
+		p.Refresh();
 	end
 end
 
@@ -720,6 +733,7 @@ local function BuildWindow()
 	window:SetSize(WIDTH, HEIGHT);
 	window:SetPoint("CENTER");
 	window:SetFrameStrata("DIALOG");
+	window:SetToplevel(true);
 	window:SetClampedToScreen(true);
 	window:SetMovable(true);
 	window:EnableMouse(true);
@@ -811,8 +825,11 @@ function ns.ToggleOptions(key)
 		return;
 	end
 	window.selected = key or window.selected or "general";
-	window:Show();
-	SelectTab(window.selected);
+	if window:IsShown() then
+		SelectTab(window.selected);
+	else
+		window:Show();
+	end
 end
 
 function ns.ShowOptions(key)

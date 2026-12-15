@@ -116,6 +116,14 @@ function ns.ResolveFont(fontId)
 	return "Fonts\\FRIZQT__.TTF";
 end
 
+function ns.SafeSetFont(fs, fontPath, size, outline)
+	local sz = math.max(6, size or 14);
+	local fl = outline or "";
+	if not (fontPath and fs:SetFont(fontPath, sz, fl)) then
+		fs:SetFont("Fonts\\FRIZQT__.TTF", sz, fl);
+	end
+end
+
 function ns.FormatCount(n)
 	local s, k = tostring(math.floor(n or 0)), 1;
 	while k > 0 do

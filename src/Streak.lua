@@ -163,7 +163,7 @@ local function ShowVisual()
 		streakFrame.glowIcon:Hide();
 		streakFrame.hasFlipbook = false;
 		streakFrame.flipbook = nil;
-		streakFrame.label:SetFont(style.fontPath, style.fontSize, style.outline);
+		ns.SafeSetFont(streakFrame.label, style.fontPath, style.fontSize, style.outline);
 		streakFrame.label:SetShadowColor(style.shadowColor[1], style.shadowColor[2], style.shadowColor[3], style.shadowColor[4] or 1);
 		streakFrame.label:SetShadowOffset(style.shadowOffset[1] or 0, style.shadowOffset[2] or -2);
 		streakFrame.label:SetText(currentCfg.text or "CRIT STREAK!");

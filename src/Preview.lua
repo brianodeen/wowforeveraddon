@@ -23,11 +23,12 @@ local function SetPartPoint(preview, part, scale)
 	part:SetPoint("CENTER", preview, "TOP", (part.def.shift or SHIFT_X) / scale, part.def.y / scale);
 end
 
-local function FitFont(fs, fontPath, size, outline, maxW)
-	fs:SetFont(fontPath, size, outline);
+local function FitText(fs, text, fontPath, size, outline, maxW)
+	ns.SafeSetFont(fs, fontPath, size, outline);
+	fs:SetText(text or "");
 	local w = fs:GetStringWidth();
-	if w > maxW and w > 0 then
-		fs:SetFont(fontPath, math.max(8, math.floor(size * maxW / w)), outline);
+	if w and w > maxW and w > 0 then
+		ns.SafeSetFont(fs, fontPath, math.max(8, math.floor(size * maxW / w)), outline);
 	end
 end
 
@@ -51,6 +52,7 @@ local function CreatePart(preview, def)
 		part.bg:SetColorTexture(0, 0, 0, 0.55);
 
 		part.main = part:CreateFontString(nil, "OVERLAY");
+		part.main:SetFont("Fonts\\FRIZQT__.TTF", 14, "OUTLINE");
 		part.main:SetPoint("TOP", 0, -5);
 
 		part.sub = part:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall");
@@ -58,6 +60,7 @@ local function CreatePart(preview, def)
 		part.subFont = { part.sub:GetFont() };
 	else
 		part.text = part:CreateFontString(nil, "OVERLAY");
+		part.text:SetFont("Fonts\\FRIZQT__.TTF", def.size or 16, "OUTLINE");
 		part.text:SetPoint("CENTER");
 		if def.iconSize then
 			part.icon = part:CreateTexture(nil, "OVERLAY");
@@ -86,13 +89,13 @@ local function FillPart(part, packId)
 		local session, total, _, best = ns.CritCounts();
 		local inner = WIDTH - 20;
 
-		part.main:SetText(ns.FormatCount(session) .. (session == 1 and " crit" or " crits"));
-		FitFont(part.main, style.fontPath, 14, "OUTLINE", inner);
+		local mainText = ns.FormatCount(session) .. (session == 1 and " crit" or " crits");
+		FitText(part.main, mainText, style.fontPath, 14, "OUTLINE", inner);
 		part.main:SetTextColor(accent[1], accent[2], accent[3]);
 
-		part.sub:SetText(ns.FormatCount(total) .. " total" .. (best and (", best " .. ns.FormatCount(best)) or ""));
+		local subText = ns.FormatCount(total) .. " total" .. (best and (", best " .. ns.FormatCount(best)) or "");
 		local sf, ss, sflags = unpack(part.subFont);
-		FitFont(part.sub, sf, ss, sflags, inner);
+		FitText(part.sub, subText, sf or "Fonts\\FRIZQT__.TTF", ss or 10, sflags or "", inner);
 
 		local w = math.max(part.main:GetStringWidth(), part.sub:GetStringWidth()) + 16;
 		part:SetSize(math.max(96, w), part.main:GetStringHeight() + part.sub:GetStringHeight() + 12);
@@ -131,8 +134,7 @@ local function FillPart(part, packId)
 	local fontScale = (ns.db and ns.db.fontScale) or 1.0;
 	local targetSize = math.max(10, math.floor(def.size * fontScale + 0.5));
 	local maxW = (part.accent and style.accentIcon) and (MAX_TEXT_W - 20) or MAX_TEXT_W;
-	part.text:SetText(text);
-	FitFont(part.text, style.fontPath, targetSize, style.outline, maxW);
+	FitText(part.text, text, style.fontPath, targetSize, style.outline, maxW);
 	part.text:SetTextColor(color[1], color[2], color[3]);
 	part.text:SetShadowColor(style.shadowColor[1], style.shadowColor[2], style.shadowColor[3], style.shadowColor[4] or 1);
 	part.text:SetShadowOffset(style.shadowOffset[1] or 0, style.shadowOffset[2] or -2);
