@@ -1,0 +1,21 @@
+{
+  "id": "default",
+  "label": "Modern",
+  "description": "Crisp fantasy combat chimes, gold crits, crimson hits taken, and spark accents.",
+  "includeInMix": true,
+  "accentColor": [1.0, 0.78, 0.25],
+  "groups": [
+    {
+      "id": "core",
+      "label": "Core Hits",
+      "tip": "Clean resonant chimes and impacts.",
+      "enabledByDefault": true
+    },
+    {
+      "id": "flair",
+      "label": "Extra Flair",
+      "tip": "Brighter flourishes and harmonic chimes.",
+      "enabledByDefault": true
+    }
+  ]
+}

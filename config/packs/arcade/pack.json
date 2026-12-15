@@ -1,0 +1,21 @@
+{
+  "id": "arcade",
+  "label": "Arcade",
+  "description": "High-energy retro synth bleeps, neon captions, and an animated star burst on crit streaks.",
+  "includeInMix": true,
+  "accentColor": [0.35, 1.0, 0.45],
+  "groups": [
+    {
+      "id": "synth",
+      "label": "SynthFX",
+      "tip": "Punchy retro square/triangle synth cues.",
+      "enabledByDefault": true
+    },
+    {
+      "id": "bonus",
+      "label": "Bonus Alerts",
+      "tip": "Extra fanfare alerts and power-up sounds.",
+      "enabledByDefault": true
+    }
+  ]
+}

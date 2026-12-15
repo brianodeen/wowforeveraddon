@@ -1,0 +1,47 @@
+{
+  "spot": "crit",
+  "style": {
+    "font": "frizqt",
+    "fontSize": 30,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.82, 0.25],
+    "shadowColor": [0.15, 0.08, 0.0, 0.9],
+    "shadowOffset": [0, -2],
+    "scale": 1.0,
+    "alpha": 1.0,
+    "lifetime": 1.6,
+    "rise": 42,
+    "fadeTime": 0.45,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": "spark.tga"
+  },
+  "texts": ["CRIT!", "SMASH!", "STRIKE!", "BOOM!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "crit_chime_01.ogg",
+      "label": "Golden Chime",
+      "caption": "CRIT!",
+      "group": "core",
+      "enabledByDefault": true
+    },
+    {
+      "file": "crit_impact_02.ogg",
+      "label": "Bright Strike",
+      "caption": "STRIKE!",
+      "group": "core",
+      "enabledByDefault": true
+    },
+    {
+      "file": "crit_flair_03.ogg",
+      "label": "Heroic Spark",
+      "caption": "BOOM!",
+      "color": [1.0, 0.92, 0.45],
+      "group": "flair",
+      "enabledByDefault": true
+    }
+  ]
+}

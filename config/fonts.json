@@ -1,0 +1,25 @@
+{
+  "autoDiscoverFolder": true,
+  "fonts": [
+    {
+      "id": "frizqt",
+      "label": "Friz Quadrata (Default)",
+      "path": "Fonts\\FRIZQT__.TTF"
+    },
+    {
+      "id": "morpheus",
+      "label": "Morpheus (Quest)",
+      "path": "Fonts\\MORPHEUS.TTF"
+    },
+    {
+      "id": "skurri",
+      "label": "Skurri (Combat)",
+      "path": "Fonts\\SKURRI.TTF"
+    },
+    {
+      "id": "arialn",
+      "label": "Arial Narrow (Clean)",
+      "path": "Fonts\\ARIALN.TTF"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "ForeverFX",
+  "title": "ForeverFX",
+  "notes": "Customizable combat sounds, floating text, fonts, and effects for World of Warcraft: Forever. Type /ffx for options.",
+  "author": "Brian Odeen",
+  "version": "0.1.0",
+  "interface": 16001,
+  "slashCommand": "/ffx",
+  "savedVariables": "ForeverFXDB",
+  "license": "MIT",
+  "iconTexture": "Icon",
+  "accentColor": [1.0, 0.78, 0.25],
+  "curseProjectId": "",
+  "wagoId": "",
+  "wowiId": "",
+  "wowAddonsDir": "C:\\Program Files (x86)\\World of Warcraft\\_forever_\\Interface\\AddOns",
+  "audio": {
+    "mode": "levels",
+    "volumeStep": 20,
+    "defaultVolume": 60,
+    "channel": "Master",
+    "normalizePeakDb": -2.0,
+    "oggQuality": 4
+  }
+}

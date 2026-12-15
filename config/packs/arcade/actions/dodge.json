@@ -1,0 +1,39 @@
+{
+  "spot": "tank",
+  "style": {
+    "font": "skurri",
+    "fontSize": 28,
+    "outline": "THICKOUTLINE",
+    "color": [0.2, 0.95, 1.0],
+    "shadowColor": [0.0, 0.1, 0.2, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 0.95,
+    "alpha": 1.0,
+    "lifetime": 1.4,
+    "rise": 35,
+    "fadeTime": 0.4,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": ["MISS!", "BLOCKED!", "EVADE!", "NOPE!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "arcade_dodge_01.ogg",
+      "label": "Warp Dash",
+      "caption": "EVADE!",
+      "tankUse": "dodge",
+      "enabledByDefault": true
+    },
+    {
+      "file": "arcade_parry_01.ogg",
+      "label": "Deflect Ping",
+      "caption": "DEFLECT!",
+      "tankUse": "parry",
+      "enabledByDefault": true
+    }
+  ]
+}

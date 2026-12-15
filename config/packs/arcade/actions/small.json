@@ -1,0 +1,39 @@
+{
+  "spot": "crit",
+  "style": {
+    "font": "skurri",
+    "fontSize": 22,
+    "outline": "OUTLINE",
+    "color": [0.75, 1.0, 0.3],
+    "shadowColor": [0.0, 0.1, 0.0, 0.85],
+    "shadowOffset": [0, -1],
+    "scale": 0.72,
+    "alpha": 0.88,
+    "lifetime": 1.1,
+    "rise": 30,
+    "fadeTime": 0.3,
+    "scatter": { "x": 110, "y": 55 },
+    "icon": null,
+    "iconSize": 48,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": ["+100", "BEEP!", "ZAP!", "PING!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "arcade_small_01.ogg",
+      "label": "8-Bit Blip",
+      "caption": "+100",
+      "group": "synth",
+      "enabledByDefault": true
+    },
+    {
+      "file": "arcade_small_02.ogg",
+      "label": "Pixel Ping",
+      "caption": "PING!",
+      "group": "bonus",
+      "enabledByDefault": true
+    }
+  ]
+}

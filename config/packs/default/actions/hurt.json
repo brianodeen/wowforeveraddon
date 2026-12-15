@@ -1,0 +1,39 @@
+{
+  "spot": "hurt",
+  "style": {
+    "font": "frizqt",
+    "fontSize": 30,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.28, 0.24],
+    "shadowColor": [0.2, 0.0, 0.0, 0.9],
+    "shadowOffset": [0, -2],
+    "scale": 1.0,
+    "alpha": 1.0,
+    "lifetime": 1.7,
+    "rise": 36,
+    "fadeTime": 0.5,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": ["OUCH!", "BIG HIT!", "DANGER!", "WATCH OUT!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "hurt_thud_01.ogg",
+      "label": "Heavy Thud",
+      "caption": "OUCH!",
+      "group": "core",
+      "enabledByDefault": true
+    },
+    {
+      "file": "hurt_alarm_02.ogg",
+      "label": "Warning Pulse",
+      "caption": "DANGER!",
+      "group": "flair",
+      "enabledByDefault": true
+    }
+  ]
+}

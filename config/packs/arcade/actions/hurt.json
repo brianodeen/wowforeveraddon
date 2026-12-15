@@ -1,0 +1,39 @@
+{
+  "spot": "hurt",
+  "style": {
+    "font": "skurri",
+    "fontSize": 32,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.35, 0.15],
+    "shadowColor": [0.2, 0.02, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.08,
+    "alpha": 1.0,
+    "lifetime": 1.6,
+    "rise": 34,
+    "fadeTime": 0.45,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": ["HIT!", "BUZZ!", "SHIELD LOW!", "OOF!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "arcade_hurt_01.ogg",
+      "label": "Retro Buzz",
+      "caption": "HIT!",
+      "group": "synth",
+      "enabledByDefault": true
+    },
+    {
+      "file": "arcade_hurt_02.ogg",
+      "label": "Alert Siren",
+      "caption": "SHIELD LOW!",
+      "group": "bonus",
+      "enabledByDefault": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "spot": "hurt",
+  "style": {
+    "font": "skurri",
+    "fontSize": 34,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.22, 0.22],
+    "shadowColor": [0.15, 0.0, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.2,
+    "alpha": 1.0,
+    "lifetime": 2.2,
+    "rise": 22,
+    "fadeTime": 0.6,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": ["GAME OVER", "INSERT COIN", "CONTINUE?"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "arcade_death_01.ogg",
+      "label": "Game Over Downsweep",
+      "caption": "GAME OVER",
+      "enabledByDefault": true
+    }
+  ]
+}

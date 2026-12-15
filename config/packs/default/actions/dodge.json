@@ -1,0 +1,39 @@
+{
+  "spot": "tank",
+  "style": {
+    "font": "frizqt",
+    "fontSize": 28,
+    "outline": "THICKOUTLINE",
+    "color": [0.45, 0.85, 1.0],
+    "shadowColor": [0.0, 0.1, 0.2, 0.9],
+    "shadowOffset": [0, -2],
+    "scale": 0.9,
+    "alpha": 1.0,
+    "lifetime": 1.4,
+    "rise": 35,
+    "fadeTime": 0.4,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": ["DODGED!", "PARRY!", "EVADED!", "TOO SLOW!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "dodge_whoosh_01.ogg",
+      "label": "Swift Dodge",
+      "caption": "DODGED!",
+      "tankUse": "dodge",
+      "enabledByDefault": true
+    },
+    {
+      "file": "parry_clang_01.ogg",
+      "label": "Steel Parry",
+      "caption": "PARRY!",
+      "tankUse": "parry",
+      "enabledByDefault": true
+    }
+  ]
+}

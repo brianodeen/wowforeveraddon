@@ -1,0 +1,47 @@
+{
+  "spot": "crit",
+  "style": {
+    "font": "skurri",
+    "fontSize": 32,
+    "outline": "THICKOUTLINE",
+    "color": [0.35, 1.0, 0.3],
+    "shadowColor": [0.0, 0.15, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.05,
+    "alpha": 1.0,
+    "lifetime": 1.5,
+    "rise": 45,
+    "fadeTime": 0.4,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": "spark.tga"
+  },
+  "texts": ["SUPER!", "POW!", "COMBO!", "MAX!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "arcade_crit_01.ogg",
+      "label": "Synth Powerup",
+      "caption": "SUPER!",
+      "group": "synth",
+      "enabledByDefault": true
+    },
+    {
+      "file": "arcade_crit_02.ogg",
+      "label": "Laser Zap",
+      "caption": "POW!",
+      "group": "synth",
+      "enabledByDefault": true
+    },
+    {
+      "file": "arcade_bonus_03.ogg",
+      "label": "High Score Coin",
+      "caption": "+1000!",
+      "color": [1.0, 0.95, 0.25],
+      "group": "bonus",
+      "enabledByDefault": true
+    }
+  ]
+}

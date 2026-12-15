@@ -1,0 +1,43 @@
+{
+  "spot": "crit",
+  "enabled": true,
+  "triggerCrits": 3,
+  "triggerWindow": 5.0,
+  "endAfter": 4.0,
+  "baseFps": 24,
+  "fpsStep": 3,
+  "maxFps": 60,
+  "growPerCrit": 0.1,
+  "maxScale": 2.2,
+  "rainbowAfter": 7.0,
+  "sprite": "streak-star.tga",
+  "flipbook": { "frames": 16, "cols": 4, "rows": 4, "fps": 24 },
+  "text": "FEVER!",
+  "style": {
+    "font": "skurri",
+    "fontSize": 34,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 1.0, 1.0],
+    "shadowColor": [0.0, 0.15, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.0,
+    "alpha": 1.0,
+    "lifetime": 4.0,
+    "rise": 0,
+    "fadeTime": 0.3,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": "streak-star.tga",
+    "iconSize": 112,
+    "flipbook": { "frames": 16, "cols": 4, "rows": 4, "fps": 24 },
+    "accentIcon": null
+  },
+  "texts": ["FEVER!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "arcade_streak_loop_01.ogg",
+      "label": "Arcade Fever Loop",
+      "enabledByDefault": true
+    }
+  ]
+}

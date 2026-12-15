@@ -1,0 +1,39 @@
+{
+  "spot": "kill",
+  "style": {
+    "font": "skurri",
+    "fontSize": 34,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.88, 0.18],
+    "shadowColor": [0.15, 0.08, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.15,
+    "alpha": 1.0,
+    "lifetime": 1.8,
+    "rise": 46,
+    "fadeTime": 0.5,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": "spark.tga"
+  },
+  "texts": ["K.O.!", "STAGE CLEAR!", "1-UP!", "GG!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "arcade_kill_01.ogg",
+      "label": "Stage Clear",
+      "caption": "K.O.!",
+      "group": "synth",
+      "enabledByDefault": true
+    },
+    {
+      "file": "arcade_kill_02.ogg",
+      "label": "1-UP Jingle",
+      "caption": "1-UP!",
+      "group": "bonus",
+      "enabledByDefault": true
+    }
+  ]
+}

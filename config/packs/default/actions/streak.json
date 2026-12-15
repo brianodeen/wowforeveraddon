@@ -1,0 +1,43 @@
+{
+  "spot": "crit",
+  "enabled": true,
+  "triggerCrits": 3,
+  "triggerWindow": 5.0,
+  "endAfter": 4.0,
+  "baseFps": 24,
+  "fpsStep": 3,
+  "maxFps": 60,
+  "growPerCrit": 0.1,
+  "maxScale": 2.2,
+  "rainbowAfter": 7.0,
+  "sprite": null,
+  "flipbook": null,
+  "text": "CRIT STREAK!",
+  "style": {
+    "font": "frizqt",
+    "fontSize": 34,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.82, 0.25],
+    "shadowColor": [0.2, 0.1, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.0,
+    "alpha": 1.0,
+    "lifetime": 4.0,
+    "rise": 0,
+    "fadeTime": 0.3,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 96,
+    "flipbook": null,
+    "accentIcon": "spark.tga"
+  },
+  "texts": ["CRIT STREAK!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "streak_loop_01.ogg",
+      "label": "Heroic Pulse Loop",
+      "enabledByDefault": true
+    }
+  ]
+}

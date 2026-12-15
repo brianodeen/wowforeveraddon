@@ -1,0 +1,86 @@
+name: Release Addon
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (skip uploading to CurseForge/Wago/WoWI)"
+        required: false
+        type: boolean
+        default: true
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Validate and build addon
+        run: |
+          python tools/build.py --validate
+          python tools/build.py --clean --zip
+          ADDON_NAME=$(python -c "import json; print(json.load(open('config/addon.json'))['name'])")
+          echo "ADDON_NAME=$ADDON_NAME" >> "$GITHUB_ENV"
+
+      - name: Stage built addon files for packager
+        run: |
+          cp -r "build/${ADDON_NAME}/." .
+          cat > .pkgmeta <<EOF
+          package-as: ${ADDON_NAME}
+          enable-nolib-creation: no
+          manual-changelog: CHANGELOG.md
+          ignore:
+            - .git
+            - .github
+            - .gitignore
+            - assets
+            - build
+            - config
+            - dist
+            - src
+            - tools
+            - README.md
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "${ADDON_NAME}.toc" *.lua Data/ sounds/ textures/ Icon.tga .pkgmeta
+          if [ -d fonts ]; then git add -f fonts/; fi
+          git commit -m "CI build for ${ADDON_NAME}"
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            git tag -f "$GITHUB_REF_NAME" HEAD
+          fi
+
+      - name: Determine packager args
+        id: pkg_args
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "args=-s -d" >> "$GITHUB_OUTPUT"
+          else
+            echo "args=-s" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Package & Publish to CurseForge / Wago / WoWInterface
+        uses: BigWigsMods/packager@v2
+        with:
+          args: ${{ steps.pkg_args.outputs.args }}
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+          WOWI_API_TOKEN: ${{ secrets.WOWI_API_TOKEN }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,39 @@
+{
+  "spot": "crit",
+  "style": {
+    "font": "frizqt",
+    "fontSize": 20,
+    "outline": "OUTLINE",
+    "color": [1.0, 0.9, 0.5],
+    "shadowColor": [0.1, 0.05, 0.0, 0.85],
+    "shadowOffset": [0, -1],
+    "scale": 0.72,
+    "alpha": 0.85,
+    "lifetime": 1.2,
+    "rise": 32,
+    "fadeTime": 0.35,
+    "scatter": { "x": 100, "y": 50 },
+    "icon": null,
+    "iconSize": 48,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": ["hit!", "crit!", "+hit", "zing!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "small_tick_01.ogg",
+      "label": "Quick Tick",
+      "caption": "crit!",
+      "group": "core",
+      "enabledByDefault": true
+    },
+    {
+      "file": "small_zing_02.ogg",
+      "label": "Light Zing",
+      "caption": "zing!",
+      "group": "flair",
+      "enabledByDefault": true
+    }
+  ]
+}

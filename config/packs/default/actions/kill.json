@@ -1,0 +1,39 @@
+{
+  "spot": "kill",
+  "style": {
+    "font": "frizqt",
+    "fontSize": 32,
+    "outline": "THICKOUTLINE",
+    "color": [0.35, 1.0, 0.65],
+    "shadowColor": [0.0, 0.15, 0.05, 0.9],
+    "shadowOffset": [0, -2],
+    "scale": 1.1,
+    "alpha": 1.0,
+    "lifetime": 1.8,
+    "rise": 46,
+    "fadeTime": 0.5,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": "spark.tga"
+  },
+  "texts": ["FINISH!", "VICTORY!", "SLAIN!", "DOWN!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "kill_fanfare_01.ogg",
+      "label": "Victory Chord",
+      "caption": "VICTORY!",
+      "group": "core",
+      "enabledByDefault": true
+    },
+    {
+      "file": "kill_finish_02.ogg",
+      "label": "Clean Finish",
+      "caption": "FINISH!",
+      "group": "flair",
+      "enabledByDefault": true
+    }
+  ]
+}
