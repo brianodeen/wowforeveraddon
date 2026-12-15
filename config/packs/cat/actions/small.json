@@ -1,0 +1,53 @@
+{
+  "spot": "crit",
+  "style": {
+    "font": "bubblegumsans",
+    "fontSize": 22,
+    "outline": "OUTLINE",
+    "color": [1.0, 0.74, 0.86],
+    "shadowColor": [0.18, 0.04, 0.1, 0.9],
+    "shadowOffset": [0, -1],
+    "scale": 0.78,
+    "alpha": 0.88,
+    "lifetime": 1.15,
+    "rise": 30,
+    "fadeTime": 0.35,
+    "scatter": { "x": 115, "y": 55 },
+    "icon": null,
+    "iconSize": 48,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": ["mew~", "mrrp?", "bap!", "purr~", "nya~"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "tiny_mew_01.ogg",
+      "label": "Tiny Mew",
+      "caption": "mew~",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "trill_mrrp_02.ogg",
+      "label": "Activation Mrrp",
+      "caption": "mrrp?",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "soft_bap_03.ogg",
+      "label": "Soft Bap",
+      "caption": "bap!",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "collar_bell_04.ogg",
+      "label": "Collar Bell",
+      "caption": "purr~",
+      "group": "meows",
+      "enabledByDefault": true
+    }
+  ]
+}

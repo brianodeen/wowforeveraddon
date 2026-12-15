@@ -1,0 +1,43 @@
+{
+  "spot": "hurt",
+  "style": {
+    "font": "bubblegumsans",
+    "fontSize": 34,
+    "outline": "THICKOUTLINE",
+    "color": [0.95, 0.32, 0.45],
+    "shadowColor": [0.18, 0.0, 0.05, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.15,
+    "alpha": 1.0,
+    "lifetime": 2.3,
+    "rise": 22,
+    "fadeTime": 0.6,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": [
+    "8 LIVES LEFT...",
+    "OUT OF CATNIP...",
+    "NAP TIME..."
+  ],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "eight_lives_left.ogg",
+      "label": "Dramatic Sad Meow",
+      "caption": "8 LIVES LEFT...",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "out_of_catnip.ogg",
+      "label": "Dramatic Collapse",
+      "caption": "OUT OF CATNIP...",
+      "group": "chaos",
+      "enabledByDefault": true
+    }
+  ]
+}

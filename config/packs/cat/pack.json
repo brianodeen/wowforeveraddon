@@ -1,0 +1,21 @@
+{
+  "id": "cat",
+  "label": "Cat",
+  "description": "Cute cat meows, purrs, trills, hisses, bouncy cat-themed captions, Bubblegum Sans font, and 3 AM Zoomies streak mode.",
+  "includeInMix": true,
+  "accentColor": [1.0, 0.55, 0.78],
+  "groups": [
+    {
+      "id": "meows",
+      "label": "Meows & Purrs",
+      "tip": "Sweet mews, trills, purrs, collar bells, and paw-baps.",
+      "enabledByDefault": true
+    },
+    {
+      "id": "chaos",
+      "label": "Cat Chaos",
+      "tip": "3 AM zoomies, murder mittens, hisses, knocked-over mugs, and dramatic yowls.",
+      "enabledByDefault": true
+    }
+  ]
+}

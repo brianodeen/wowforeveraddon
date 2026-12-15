@@ -1,0 +1,50 @@
+{
+  "spot": "crit",
+  "enabled": true,
+  "triggerCrits": 3,
+  "triggerWindow": 5.0,
+  "endAfter": 4.0,
+  "baseFps": 18,
+  "fpsStep": 3,
+  "maxFps": 48,
+  "growPerCrit": 0.1,
+  "maxScale": 2.2,
+  "rainbowAfter": 7.0,
+  "sprite": "cat-zoomies.tga",
+  "flipbook": { "frames": 16, "cols": 4, "rows": 4, "fps": 18 },
+  "text": "ZOOMIES!",
+  "style": {
+    "font": "bubblegumsans",
+    "fontSize": 34,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 1.0, 1.0],
+    "shadowColor": [0.2, 0.04, 0.12, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.0,
+    "alpha": 1.0,
+    "lifetime": 4.0,
+    "rise": 0,
+    "fadeTime": 0.3,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": "cat-zoomies.tga",
+    "iconSize": 112,
+    "flipbook": { "frames": 16, "cols": 4, "rows": 4, "fps": 18 },
+    "accentIcon": null
+  },
+  "texts": ["ZOOMIES!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "cat_zoomies_loop.ogg",
+      "label": "3 AM Zoomies Loop",
+      "group": "chaos",
+      "enabledByDefault": true
+    },
+    {
+      "file": "kitty_bop_loop.ogg",
+      "label": "Happy Kitty Bop Loop",
+      "group": "meows",
+      "enabledByDefault": true
+    }
+  ]
+}

@@ -262,8 +262,11 @@ local function BuildGeneral(panel)
 				b:GetFontString():SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
 			end
 		end };
+		local perRow = 5;
 		local bw = #choices > 4 and 62 or (#choices == 4 and 76 or 82);
 		for i, p in ipairs(choices) do
+			local col = (i - 1) % perRow;
+			local row = math.floor((i - 1) / perRow);
 			local b = Button(panel, p.label, bw, function()
 				ns.SetPack(p.id);
 				panel.Refresh();
@@ -272,12 +275,18 @@ local function BuildGeneral(panel)
 				if ns.RefreshPlacing then ns.RefreshPlacing(); end
 			end);
 			b.packId = p.id;
-			b:SetPoint("TOPLEFT", 150 + (i - 1) * (bw + 4), y - 1);
+			if bw <= 64 then
+				b:SetNormalFontObject("GameFontNormalSmall");
+				b:SetHighlightFontObject("GameFontHighlightSmall");
+				b:SetDisabledFontObject("GameFontDisableSmall");
+			end
+			b:SetPoint("TOPLEFT", 150 + col * (bw + 4), y - 1 - row * (ROW + 4));
 			Tooltip(b, p.label, p.description);
 			pButtons[i] = b;
 		end
 		controls[#controls + 1] = pGroup;
-		y = y - ROW - 6;
+		local numRows = math.ceil(#choices / perRow);
+		y = y - numRows * (ROW + 4) - 2;
 	end
 
 	-- Quick test buttons

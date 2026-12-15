@@ -1,0 +1,58 @@
+{
+  "spot": "kill",
+  "style": {
+    "font": "bubblegumsans",
+    "fontSize": 34,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.84, 0.28],
+    "shadowColor": [0.2, 0.1, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.1,
+    "alpha": 1.0,
+    "lifetime": 1.85,
+    "rise": 46,
+    "fadeTime": 0.5,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": "paw.tga"
+  },
+  "texts": [
+    "CAUGHT THE RED DOT!",
+    "CATNIP VICTORY!",
+    "PURR-FECT KO!",
+    "PUSHED OFF TABLE!"
+  ],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "caught_red_dot.ogg",
+      "label": "Caught The Red Dot",
+      "caption": "CAUGHT THE RED DOT!",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "catnip_victory.ogg",
+      "label": "Catnip Victory",
+      "caption": "CATNIP VICTORY!",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "purrfect_ko.ogg",
+      "label": "Purr-fect Knockout",
+      "caption": "PURR-FECT KO!",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "pushed_off_table.ogg",
+      "label": "Pushed Off Table",
+      "caption": "PUSHED OFF TABLE!",
+      "group": "chaos",
+      "enabledByDefault": true
+    }
+  ]
+}

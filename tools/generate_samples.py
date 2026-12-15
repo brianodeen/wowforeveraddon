@@ -269,6 +269,136 @@ def make_robot_overclock_tga(path: Path) -> None:
     write_tga_rgba(path, w, h, pixels)
 
 
+def make_paw_tga(path: Path) -> None:
+    """64x64 crisp white cute cat paw print (tintable via SetVertexColor)."""
+    w = h = 64
+    pixels: list[tuple[int, int, int, int]] = []
+    # (cx, cy, rx, ry) in normalized [-1, 1] coords
+    blobs = [
+        (0.0, 0.24, 0.44, 0.34),     # main bean pad
+        (-0.50, -0.20, 0.16, 0.20),  # outer left toe
+        (-0.18, -0.44, 0.16, 0.22),  # inner left toe
+        (0.18, -0.44, 0.16, 0.22),   # inner right toe
+        (0.50, -0.20, 0.16, 0.20),   # outer right toe
+    ]
+    for y in range(h):
+        ny = (y - (h - 1) / 2.0) / (h / 2.0)
+        for x in range(w):
+            nx = (x - (w - 1) / 2.0) / (w / 2.0)
+            alpha = 0.0
+            for cx, cy, rx, ry in blobs:
+                d = math.hypot((nx - cx) / rx, (ny - cy) / ry)
+                if d < 1.12:
+                    a = max(0.0, min(1.0, (1.12 - d) / 0.22))
+                    alpha = max(alpha, a)
+            # Subtle toe-bean dimple cutout on main pad
+            pixels.append((255, 255, 255, clamp_byte(alpha * 255)))
+    write_tga_rgba(path, w, h, pixels)
+
+
+def make_cat_zoomies_tga(path: Path) -> None:
+    """256x256 4x4 flipbook (16 frames of 64x64) adorable bouncing pixel-art kitty head."""
+    cols = rows = 4
+    cell = 64
+    grid = 16
+    px_sz = cell // grid
+    w = cols * cell
+    h = rows * cell
+    pixels: list[tuple[int, int, int, int]] = [(0, 0, 0, 0)] * (w * h)
+
+    def paint_cell(frame: int, gx: int, gy: int, r: int, g: int, b: int, a: int) -> None:
+        if not (0 <= gx < grid and 0 <= gy < grid):
+            return
+        fc = frame % cols
+        fr = frame // cols
+        x0 = fc * cell + gx * px_sz
+        y0 = fr * cell + gy * px_sz
+        for py in range(y0, y0 + px_sz):
+            for px in range(x0, x0 + px_sz):
+                pixels[py * w + px] = (clamp_byte(r), clamp_byte(g), clamp_byte(b), clamp_byte(a))
+
+    for f in range(16):
+        bounce_y = -1 if (f % 4 == 1) else (1 if (f % 4 == 3) else 0)
+        ear_wiggle = 1 if (f % 8 in (2, 3)) else 0
+        blink = (f in (7, 15))
+        happy_arc = (f % 8 in (4, 5))
+        whisker_shift = 1 if (f % 4 >= 2) else 0
+
+        # Sparkle floating top-right / top-left alternating
+        sp_x = 14 if (f % 8 < 4) else 1
+        sp_y = 2 if (f % 2 == 0) else 3
+        if f % 4 != 3:
+            paint_cell(f, sp_x, sp_y, 255, 240, 140, 230)
+
+        # Pointy cat ears (left x=3..5, right x=10..12, y=1..4)
+        ear_y0 = 1 + bounce_y + ear_wiggle
+        for row_i in range(3):
+            y = ear_y0 + row_i
+            for dx in range(row_i + 1):
+                paint_cell(f, 3 + dx, y, 255, 235, 245, 255)
+                paint_cell(f, 12 - dx, y, 255, 235, 245, 255)
+            if row_i >= 1:
+                paint_cell(f, 4, y, 255, 145, 190, 255)
+                paint_cell(f, 11, y, 255, 145, 190, 255)
+
+        # Fluffy kitty head rounded rectangle (x=3..12, y=4..12)
+        for gy in range(4, 13):
+            y = gy + bounce_y
+            for gx in range(3, 13):
+                if (gy in (4, 12)) and gx in (3, 12):
+                    continue
+                is_edge = gy in (4, 12) or gx in (3, 12) or (gy in (5, 11) and gx in (4, 11))
+                if is_edge:
+                    paint_cell(f, gx, y, 255, 210, 230, 255)
+                else:
+                    paint_cell(f, gx, y, 255, 248, 252, 255)
+
+        # Rosy cheeks
+        paint_cell(f, 4, 9 + bounce_y, 255, 155, 195, 240)
+        paint_cell(f, 11, 9 + bounce_y, 255, 155, 195, 240)
+
+        # Cute eyes (y=7..8, left x=5, right x=10)
+        if blink:
+            paint_cell(f, 5, 8 + bounce_y, 60, 40, 55, 255)
+            paint_cell(f, 6, 8 + bounce_y, 60, 40, 55, 255)
+            paint_cell(f, 9, 8 + bounce_y, 60, 40, 55, 255)
+            paint_cell(f, 10, 8 + bounce_y, 60, 40, 55, 255)
+        elif happy_arc:
+            paint_cell(f, 5, 7 + bounce_y, 60, 40, 55, 255)
+            paint_cell(f, 10, 7 + bounce_y, 60, 40, 55, 255)
+            paint_cell(f, 4, 8 + bounce_y, 60, 40, 55, 255)
+            paint_cell(f, 6, 8 + bounce_y, 60, 40, 55, 255)
+            paint_cell(f, 9, 8 + bounce_y, 60, 40, 55, 255)
+            paint_cell(f, 11, 8 + bounce_y, 60, 40, 55, 255)
+        else:
+            paint_cell(f, 5, 7 + bounce_y, 50, 35, 50, 255)
+            paint_cell(f, 5, 8 + bounce_y, 50, 35, 50, 255)
+            paint_cell(f, 10, 7 + bounce_y, 50, 35, 50, 255)
+            paint_cell(f, 10, 8 + bounce_y, 50, 35, 50, 255)
+            # Eye sparkles
+            paint_cell(f, 5, 7 + bounce_y, 255, 255, 255, 255)
+            paint_cell(f, 10, 7 + bounce_y, 255, 255, 255, 255)
+            paint_cell(f, 5, 8 + bounce_y, 65, 45, 70, 255)
+            paint_cell(f, 10, 8 + bounce_y, 65, 45, 70, 255)
+
+        # Tiny pink nose + :3 mouth (y=9..10)
+        paint_cell(f, 7, 9 + bounce_y, 255, 130, 175, 255)
+        paint_cell(f, 8, 9 + bounce_y, 255, 130, 175, 255)
+        paint_cell(f, 6, 10 + bounce_y, 80, 50, 65, 255)
+        paint_cell(f, 9, 10 + bounce_y, 80, 50, 65, 255)
+        if f % 4 in (1, 2):
+            paint_cell(f, 7, 10 + bounce_y, 255, 120, 160, 255)
+            paint_cell(f, 8, 10 + bounce_y, 255, 120, 160, 255)
+
+        # Twitching whiskers on sides
+        paint_cell(f, 1, 8 + bounce_y + whisker_shift, 255, 220, 235, 220)
+        paint_cell(f, 2, 8 + bounce_y, 255, 220, 235, 240)
+        paint_cell(f, 13, 8 + bounce_y, 255, 220, 235, 240)
+        paint_cell(f, 14, 8 + bounce_y + whisker_shift, 255, 220, 235, 220)
+
+    write_tga_rgba(path, w, h, pixels)
+
+
 def synth_ogg(path: Path, sample_fn: Callable[[float], float], duration: float) -> None:
     """Synthesize a clean mono Ogg Vorbis clip from a Python waveform function."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -338,6 +468,8 @@ def generate_all() -> None:
     make_streak_star_tga(TEXTURES_DIR / "streak-star.tga")
     make_chip_tga(TEXTURES_DIR / "chip.tga")
     make_robot_overclock_tga(TEXTURES_DIR / "robot-overclock.tga")
+    make_paw_tga(TEXTURES_DIR / "paw.tga")
+    make_cat_zoomies_tga(TEXTURES_DIR / "cat-zoomies.tga")
 
     tau = 2.0 * math.pi
 
@@ -377,6 +509,78 @@ def generate_all() -> None:
         hat = (det_noise(t, 16000.0) * math.exp(-lt * 45.0) * 0.18) if (step % 2 == 1) else 0.0
         fade = min(1.0, t / 0.03) * min(1.0, (4.0 - t) / 0.03)
         return fade * bitcrush(bass + lead + kick + hat, 14)
+
+    def meow_voice(
+        t: float,
+        dur: float,
+        f_start: float,
+        f_arch: float,
+        f_end_drop: float,
+        f1_start: float = 480.0,
+        f1_end: float = 820.0,
+        f2_start: float = 1350.0,
+        f2_end: float = 1950.0,
+    ) -> float:
+        """Cute formant-filtered meow using smooth phase-integrated F0 + vocal-tract resonances."""
+        u = max(0.0, min(1.0, t / max(1e-4, dur)))
+        env = min(1.0, u / 0.09) * math.sin(math.pi * min(1.0, 0.15 + 0.85 * u)) ** 0.7
+        # Continuous integral of f_start + f_arch*sin(pi*u) + f_end_drop*u
+        phase = tau * (f_start * t + f_arch * (dur / math.pi) * (1.0 - math.cos(math.pi * u)) + 0.5 * f_end_drop * t * u)
+        f_inst = f_start + f_arch * math.sin(math.pi * u) + f_end_drop * u
+        f1 = f1_start + (f1_end - f1_start) * math.sin(math.pi * u * 0.85)
+        f2 = f2_start + (f2_end - f2_start) * u
+        acc = 0.0
+        for h in (1, 2, 3, 4, 5):
+            hf = h * f_inst
+            g1 = math.exp(-((hf - f1) / 360.0) ** 2)
+            g2 = math.exp(-((hf - f2) / 520.0) ** 2) * 0.75
+            w = (0.35 / h) + g1 + g2
+            acc += w * math.sin(h * phase)
+        return 0.45 * env * acc
+
+    def cat_trill(t: float, dur: float, f0: float, f1: float, roll_hz: float = 28.0) -> float:
+        u = max(0.0, min(1.0, t / max(1e-4, dur)))
+        env = min(1.0, u / 0.08) * min(1.0, (1.0 - u) / 0.18 + 0.1)
+        f_glide = f0 + (f1 - f0) * (u ** 1.1)
+        phase = tau * (f0 * t + (f1 - f0) * dur * (u ** 2.1) / 2.1) + 0.45 * math.sin(tau * roll_hz * t)
+        am = 0.68 + 0.32 * math.sin(tau * roll_hz * t)
+        sig = math.sin(phase) + 0.45 * math.sin(2.0 * phase) + 0.2 * math.sin(3.0 * phase)
+        return 0.52 * env * am * sig
+
+    def cat_purr(t: float, dur: float, base_hz: float = 54.0, purr_hz: float = 26.0) -> float:
+        u = max(0.0, min(1.0, t / max(1e-4, dur)))
+        env = min(1.0, u / 0.1) * min(1.0, (1.0 - u) / 0.15 + 0.05)
+        rumble = (math.sin(tau * base_hz * t) + 0.65 * math.sin(tau * base_hz * 2.0 * t) + 0.35 * math.sin(tau * base_hz * 3.0 * t))
+        mod = 0.5 + 0.5 * math.sin(tau * purr_hz * t)
+        breath = 0.12 * det_noise(t, 3500.0)
+        return 0.55 * env * (rumble * mod + breath)
+
+    def cat_hiss(t: float, dur: float) -> float:
+        u = max(0.0, min(1.0, t / max(1e-4, dur)))
+        env = min(1.0, u / 0.03) * math.exp(-u * 2.8)
+        # High-passed noise via sample difference + 3.4kHz sibilant resonance
+        hp_noise = 0.5 * (det_noise(t, 22050.0) - det_noise(t - 0.00005, 22050.0))
+        sib = math.sin(tau * 3400.0 * t) * det_noise(t, 9000.0)
+        return 0.65 * env * (hp_noise + 0.45 * sib)
+
+    def collar_bell(t: float, decay: float = 11.0) -> float:
+        env = env_attack_decay(t, 0.002, decay)
+        return 0.45 * env * (math.sin(tau * 2637.0 * t) + 0.6 * math.sin(tau * 3951.0 * t) + 0.35 * math.sin(tau * 5274.0 * t))
+
+    def cat_loop(t: float, lead_notes: list[float], bass_notes: list[float]) -> float:
+        # 120 BPM bouncy pentatonic kitty groove over 4.0s (32 16th-note steps)
+        step_dur = 0.125
+        step = int(t / step_dur) % 32
+        lt = t - int(t / step_dur) * step_dur
+        lf = lead_notes[step % len(lead_notes)]
+        bf = bass_notes[step % len(bass_notes)]
+        # Cute glockenspiel/mew chime lead with slight upward chirp on accented steps
+        glide = 1.0 + (0.04 * math.exp(-lt * 35.0) if step % 4 == 0 else 0.0)
+        lead = (math.sin(tau * lf * glide * t) + 0.3 * math.sin(2.0 * tau * lf * glide * t)) * env_attack_decay(lt, 0.004, 8.0) * 0.44
+        bass = (math.sin(tau * bf * t) + 0.4 * math.sin(2.0 * tau * bf * t)) * env_attack_decay(lt, 0.005, 9.0) * 0.36
+        bell = collar_bell(lt, 18.0) * 0.32 if (step % 4 == 2) else 0.0
+        fade = min(1.0, t / 0.03) * min(1.0, (4.0 - t) / 0.03)
+        return fade * (lead + bass + bell)
 
     # (relative path under assets/sounds, waveform function, duration_s)
     clips: list[tuple[str, Callable[[float], float], float]] = [
@@ -585,6 +789,115 @@ def generate_all() -> None:
              [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 523.25, 659.25,
               587.33, 739.99, 880.0, 1174.66, 880.0, 739.99, 587.33, 783.99],
              0.50,
+         ),
+         4.00),
+
+        # Cute Cat pack
+        ("cat/crit/meow_happy.ogg",
+         lambda t: meow_voice(t, 0.42, 520.0, 210.0, -90.0, 500.0, 920.0, 1450.0, 2100.0),
+         0.42),
+        ("cat/crit/paw_bap.ogg",
+         lambda t: 0.65 * env_attack_decay(t % 0.11, 0.002, 26.0) * (math.sin(tau * (260.0 * math.exp(-(t % 0.11) * 14.0)) * (t % 0.11)) + 0.3 * det_noise(t, 4500.0)) + 0.35 * meow_voice(max(0.0, t - 0.10), 0.24, 620.0, 180.0, -40.0),
+         0.34),
+        ("cat/crit/purr_fect.ogg",
+         lambda t: 0.5 * cat_trill(t, 0.38, 460.0, 780.0, 28.0) + 0.55 * cat_purr(t, 0.44, 58.0, 26.0),
+         0.44),
+        ("cat/crit/big_stretch.ogg",
+         lambda t: meow_voice(t, 0.48, 430.0, 310.0, -110.0, 440.0, 860.0, 1300.0, 1950.0),
+         0.48),
+        ("cat/crit/murder_mittens.ogg",
+         lambda t: meow_voice(t, 0.38, 600.0, 260.0, -140.0) * 0.75 + 0.35 * cat_hiss(max(0.0, t - 0.16), 0.24),
+         0.40),
+        ("cat/crit/knocked_mug.ogg",
+         lambda t: (0.6 * env_attack_decay(t, 0.002, 11.0) * (math.sin(tau * 940.0 * t) + 0.7 * math.sin(tau * 1480.0 * t) + 0.4 * det_noise(t, 9000.0)) if t < 0.18 else 0.55 * meow_voice(t - 0.18, 0.26, 660.0, 140.0, 60.0)),
+         0.44),
+        ("cat/crit/zoomies_chirp.ogg",
+         lambda t: cat_trill(t, 0.36, 580.0, 1080.0, 32.0) + 0.25 * collar_bell(t, 14.0),
+         0.36),
+
+        ("cat/small/tiny_mew_01.ogg",
+         lambda t: meow_voice(t, 0.19, 720.0, 160.0, -40.0, 620.0, 980.0, 1700.0, 2200.0),
+         0.19),
+        ("cat/small/trill_mrrp_02.ogg",
+         lambda t: cat_trill(t, 0.20, 520.0, 860.0, 30.0),
+         0.20),
+        ("cat/small/soft_bap_03.ogg",
+         lambda t: 0.65 * env_attack_decay(t, 0.002, 24.0) * (math.sin(tau * (320.0 * math.exp(-t * 15.0)) * t) + 0.35 * det_noise(t, 5000.0)),
+         0.16),
+        ("cat/small/collar_bell_04.ogg",
+         lambda t: collar_bell(t, 14.0) + 0.35 * collar_bell(max(0.0, t - 0.05), 16.0),
+         0.20),
+
+        ("cat/hurt/cat_hiss.ogg",
+         lambda t: cat_hiss(t, 0.44),
+         0.44),
+        ("cat/hurt/no_touchy.ogg",
+         lambda t: meow_voice(t, 0.42, 420.0, 120.0, -180.0, 460.0, 740.0, 1200.0, 1550.0) + 0.22 * cat_hiss(max(0.0, t - 0.22), 0.22),
+         0.44),
+        ("cat/hurt/spicy_yowl.ogg",
+         lambda t: meow_voice(t, 0.48, 560.0, 340.0, -240.0, 560.0, 960.0, 1500.0, 2100.0),
+         0.48),
+        ("cat/hurt/tail_step.ogg",
+         lambda t: meow_voice(t, 0.45, 780.0, 290.0, -310.0, 650.0, 1050.0, 1650.0, 2200.0),
+         0.45),
+        ("cat/hurt/wet_paws.ogg",
+         lambda t: meow_voice(t, 0.46, 480.0, 200.0, -200.0) * (0.75 + 0.25 * math.sin(tau * 18.0 * t)),
+         0.46),
+
+        ("cat/kill/caught_red_dot.ogg",
+         lambda t: arp(t, [523.25, 659.25, 783.99, 1046.5], 0.11, 6.0, sq=False) + 0.4 * collar_bell(max(0.0, t - 0.32), 10.0),
+         0.68),
+        ("cat/kill/catnip_victory.ogg",
+         lambda t: 0.6 * cat_trill(t, 0.32, 520.0, 920.0, 28.0) + 0.55 * arp(max(0.0, t - 0.22), [659.25, 783.99, 1046.5], 0.12, 5.5, sq=False),
+         0.65),
+        ("cat/kill/purrfect_ko.ogg",
+         lambda t: meow_voice(t, 0.34, 540.0, 240.0, -40.0) * 0.75 + 0.45 * arp(max(0.0, t - 0.24), [783.99, 1046.5], 0.14, 5.5, sq=False),
+         0.62),
+        ("cat/kill/pushed_off_table.ogg",
+         lambda t: (0.45 * cat_trill(t, 0.24, 540.0, 820.0, 26.0) if t < 0.24 else 0.6 * env_attack_decay(t - 0.24, 0.002, 7.5) * (math.sin(tau * 760.0 * (t - 0.24)) + 0.65 * math.sin(tau * 1240.0 * (t - 0.24)) + 0.45 * det_noise(t, 8500.0))),
+         0.66),
+
+        ("cat/dodge/too_fluffy.ogg",
+         lambda t: cat_trill(t, 0.24, 560.0, 940.0, 28.0),
+         0.24),
+        ("cat/dodge/nine_lives_leap.ogg",
+         lambda t: meow_voice(t, 0.25, 580.0, 240.0, 80.0),
+         0.25),
+        ("cat/dodge/paw_swipe_parry.ogg",
+         lambda t: 0.5 * env_attack_decay(t, 0.002, 16.0) * (math.sin(tau * 1120.0 * t) + 0.4 * det_noise(t, 9000.0)) + 0.35 * collar_bell(t, 15.0),
+         0.26),
+        ("cat/dodge/claw_block_parry.ogg",
+         lambda t: 0.45 * cat_hiss(t, 0.22) + 0.4 * collar_bell(t, 12.0),
+         0.26),
+
+        ("cat/death/eight_lives_left.ogg",
+         lambda t: meow_voice(t, 0.95, 540.0, 90.0, -290.0, 480.0, 680.0, 1250.0, 1450.0),
+         0.95),
+        ("cat/death/out_of_catnip.ogg",
+         lambda t: meow_voice(t, 0.72, 460.0, 70.0, -220.0) * 0.8 + 0.45 * cat_purr(max(0.0, t - 0.45), 0.55, 48.0, 22.0),
+         1.00),
+
+        ("cat/milestone/treat_bag_fanfare.ogg",
+         lambda t: arp(t, [523.25, 659.25, 783.99, 1046.5, 1318.51], 0.12, 4.2, sq=False) + 0.35 * collar_bell(max(0.0, t - 0.45), 8.0),
+         0.90),
+        ("cat/milestone/purr_symphony.ogg",
+         lambda t: 0.6 * meow_voice(t, 0.42, 540.0, 240.0, -60.0) + 0.55 * arp(max(0.0, t - 0.30), [659.25, 783.99, 1046.5, 1318.51], 0.13, 4.0, sq=False),
+         0.92),
+
+        ("cat/streak/cat_zoomies_loop.ogg",
+         lambda t: cat_loop(
+             t,
+             [523.25, 659.25, 783.99, 1046.5, 880.0, 1046.5, 783.99, 659.25,
+              587.33, 783.99, 880.0, 1174.66, 1046.5, 880.0, 783.99, 659.25],
+             [130.81, 130.81, 196.0, 130.81, 146.83, 146.83, 220.0, 164.81],
+         ),
+         4.00),
+        ("cat/streak/kitty_bop_loop.ogg",
+         lambda t: cat_loop(
+             t,
+             [659.25, 783.99, 880.0, 1046.5, 1318.51, 1046.5, 880.0, 783.99,
+              523.25, 659.25, 783.99, 880.0, 783.99, 659.25, 587.33, 523.25],
+             [164.81, 164.81, 246.94, 164.81, 130.81, 130.81, 196.0, 146.83],
          ),
          4.00),
     ]

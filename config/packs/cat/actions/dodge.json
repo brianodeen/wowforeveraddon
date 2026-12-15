@@ -1,0 +1,62 @@
+{
+  "spot": "tank",
+  "style": {
+    "font": "bubblegumsans",
+    "fontSize": 28,
+    "outline": "THICKOUTLINE",
+    "color": [0.48, 0.96, 0.82],
+    "shadowColor": [0.02, 0.16, 0.12, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 0.92,
+    "alpha": 1.0,
+    "lifetime": 1.45,
+    "rise": 34,
+    "fadeTime": 0.4,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": [
+    "TOO FLUFFY!",
+    "9 LIVES!",
+    "PAW SWIPE!",
+    "CLAW BLOCK!"
+  ],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "too_fluffy.ogg",
+      "label": "Too Fluffy Hop",
+      "caption": "TOO FLUFFY!",
+      "tankUse": "dodge",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "nine_lives_leap.ogg",
+      "label": "9 Lives Leap",
+      "caption": "9 LIVES!",
+      "tankUse": "dodge",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "paw_swipe_parry.ogg",
+      "label": "Paw Swipe Parry",
+      "caption": "PAW SWIPE!",
+      "tankUse": "parry",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "claw_block_parry.ogg",
+      "label": "Claw Block",
+      "caption": "CLAW BLOCK!",
+      "tankUse": "parry",
+      "group": "chaos",
+      "enabledByDefault": true
+    }
+  ]
+}

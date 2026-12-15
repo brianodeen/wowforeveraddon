@@ -10,6 +10,7 @@
   "license": "MIT",
   "iconTexture": "Icon",
   "defaultPack": "robot",
+  "packOrder": ["robot", "cat", "default", "arcade"],
   "accentColor": [0.2, 1.0, 0.35],
   "curseProjectId": "",
   "wagoId": "",

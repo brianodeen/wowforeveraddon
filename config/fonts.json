@@ -12,6 +12,11 @@
       "path": "Fonts\\FRIZQT__.TTF"
     },
     {
+      "id": "bubblegumsans",
+      "label": "Bubblegum Sans (Cute Rounded)",
+      "path": "Fonts\\FRIZQT__.TTF"
+    },
+    {
       "id": "frizqt",
       "label": "Friz Quadrata (Default)",
       "path": "Fonts\\FRIZQT__.TTF"

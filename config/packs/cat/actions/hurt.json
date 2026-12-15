@@ -1,0 +1,67 @@
+{
+  "spot": "hurt",
+  "style": {
+    "font": "bubblegumsans",
+    "fontSize": 32,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.34, 0.25],
+    "shadowColor": [0.22, 0.02, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.02,
+    "alpha": 1.0,
+    "lifetime": 1.7,
+    "rise": 36,
+    "fadeTime": 0.45,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": [
+    "HISSSS!",
+    "NO TOUCHY!",
+    "SPICY KITTY!",
+    "MY TAIL!!",
+    "WET PAWS!"
+  ],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "cat_hiss.ogg",
+      "label": "Spicy Hiss",
+      "caption": "HISSSS!",
+      "group": "chaos",
+      "enabledByDefault": true
+    },
+    {
+      "file": "no_touchy.ogg",
+      "label": "Grumpy Mreow",
+      "caption": "NO TOUCHY!",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "spicy_yowl.ogg",
+      "label": "Spicy Kitty Yowl",
+      "caption": "SPICY KITTY!",
+      "group": "chaos",
+      "enabledByDefault": true
+    },
+    {
+      "file": "tail_step.ogg",
+      "label": "Stepped On Tail",
+      "caption": "MY TAIL!!",
+      "color": [1.0, 0.52, 0.2],
+      "group": "chaos",
+      "enabledByDefault": true
+    },
+    {
+      "file": "wet_paws.ogg",
+      "label": "Bath Time Yowl",
+      "caption": "WET PAWS!",
+      "group": "chaos",
+      "enabledByDefault": true
+    }
+  ]
+}

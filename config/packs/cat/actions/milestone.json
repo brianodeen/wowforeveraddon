@@ -1,0 +1,41 @@
+{
+  "spot": "crit",
+  "milestones": [100, 500, 1000, 2500, 5000],
+  "repeatEvery": 10000,
+  "textTemplate": "{count} MEOWS!",
+  "scaleBoost": 1.35,
+  "style": {
+    "font": "bubblegumsans",
+    "fontSize": 34,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.85, 0.3],
+    "shadowColor": [0.22, 0.1, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.0,
+    "alpha": 1.0,
+    "lifetime": 2.4,
+    "rise": 48,
+    "fadeTime": 0.6,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": "paw.tga"
+  },
+  "texts": ["GOOD KITTY!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "treat_bag_fanfare.ogg",
+      "label": "Treat Bag Fanfare",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "purr_symphony.ogg",
+      "label": "Royal Kitty Fanfare",
+      "group": "meows",
+      "enabledByDefault": true
+    }
+  ]
+}

@@ -11,8 +11,8 @@ Edit simple JSON files to define your own sounds, captions, colors, fonts, icons
 ## Features
 
 - **No-Lua Customization via JSON:** Configure every combat action (`crit`, `small`, `hurt`, `kill`, `dodge`, `death`, `milestone`, `streak`) in `config/packs/<pack>/actions/*.json`.
-- **Multiple Packs + Mix Mode:** Ships with three packs — `robot` (**Robot**, 80s computer/robot default pack with `Press Start 2P` retro font, terminal captions, and animated CRT robot streak sprite), `default` (**Modern**), and `arcade` (**Arcade**) — plus in-game **Mix** mode.
-- **Custom Fonts & Styling:** Includes bundled SIL OFL 1.1 80s retro fonts (`PressStart2P.ttf` and `VT323.ttf`), plus auto-discovery for any `.ttf`/`.otf` dropped into `assets/fonts/`. Pick fonts per action in JSON or globally in **Appearance**.
+- **Multiple Packs + Mix Mode:** Ships with four packs — `robot` (**Robot**, 80s computer/robot default pack), `cat` (**Cat**, cute meows/purrs/hisses, `Bubblegum Sans` font, and 3 AM Zoomies streak sprite), `default` (**Modern**), and `arcade` (**Arcade**) — plus in-game **Mix** mode.
+- **Custom Fonts & Styling:** Includes bundled SIL OFL 1.1 fonts (`PressStart2P.ttf`, `VT323.ttf`, and `BubblegumSans.ttf`), plus auto-discovery for any `.ttf`/`.otf` dropped into `assets/fonts/`. Pick fonts per action in JSON or globally in **Appearance**.
 - **Hybrid Audio Pipeline:**
   - `levels` (default): `ffmpeg` peak-normalizes clips and pre-renders `20%–100%` `.ogg` volume levels so the in-game volume slider works cleanly.
   - `direct`: Copies raw `.ogg`/`.mp3` files directly (converting `.wav` if needed) for minimal addon size, controllable via WoW's sound channels (`Master`, `SFX`, `Dialog`, `Ambience`).

@@ -1,0 +1,84 @@
+{
+  "spot": "crit",
+  "style": {
+    "font": "bubblegumsans",
+    "fontSize": 32,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.55, 0.78],
+    "shadowColor": [0.22, 0.04, 0.14, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.0,
+    "alpha": 1.0,
+    "lifetime": 1.65,
+    "rise": 42,
+    "fadeTime": 0.45,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": "paw.tga"
+  },
+  "texts": [
+    "MEOW CRIT!",
+    "PAW BAP!",
+    "PURR-FECT!",
+    "MURDER MITTENS!",
+    "BIG STRETCH!",
+    "3 AM ZOOMIES!"
+  ],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "meow_happy.ogg",
+      "label": "Happy Meow",
+      "caption": "MEOW CRIT!",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "paw_bap.ogg",
+      "label": "Quick Paw Bap",
+      "caption": "PAW BAP!",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "purr_fect.ogg",
+      "label": "Happy Purr-Trill",
+      "caption": "PURR-FECT!",
+      "color": [1.0, 0.72, 0.88],
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "big_stretch.ogg",
+      "label": "Big Stretch Mew",
+      "caption": "BIG STRETCH!",
+      "group": "meows",
+      "enabledByDefault": true
+    },
+    {
+      "file": "murder_mittens.ogg",
+      "label": "Murder Mittens",
+      "caption": "MURDER MITTENS!",
+      "color": [1.0, 0.42, 0.65],
+      "group": "chaos",
+      "enabledByDefault": true
+    },
+    {
+      "file": "knocked_mug.ogg",
+      "label": "Knocked It Over",
+      "caption": "KNOCKED IT OVER!",
+      "color": [1.0, 0.78, 0.35],
+      "group": "chaos",
+      "enabledByDefault": true
+    },
+    {
+      "file": "zoomies_chirp.ogg",
+      "label": "3 AM Zoomies Chirp",
+      "caption": "3 AM ZOOMIES!",
+      "group": "chaos",
+      "enabledByDefault": true
+    }
+  ]
+}

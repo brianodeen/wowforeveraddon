@@ -128,9 +128,14 @@ def validate_config(force_direct: bool = False) -> tuple[dict, dict, list[dict],
     else:
         packs_dir_items = sorted([p for p in packs_dir.iterdir() if p.is_dir()])
 
-    # Keep configured defaultPack (or 'default') first if present
-    default_pack = str(addon.get("defaultPack") or "default")
-    packs_dir_items.sort(key=lambda p: (0 if p.name == default_pack else 1, p.name))
+    # Order packs by explicit packOrder if provided, else defaultPack first then alphabetical
+    pack_order = addon.get("packOrder")
+    if isinstance(pack_order, list) and pack_order:
+        order_map = {str(pid): idx for idx, pid in enumerate(pack_order)}
+        packs_dir_items.sort(key=lambda p: (order_map.get(p.name, len(order_map)), p.name))
+    else:
+        default_pack = str(addon.get("defaultPack") or "default")
+        packs_dir_items.sort(key=lambda p: (0 if p.name == default_pack else 1, p.name))
 
     packs: list[dict] = []
     seen_pack_ids: set[str] = set()
