@@ -1,0 +1,53 @@
+{
+  "spot": "crit",
+  "style": {
+    "font": "pressstart2p",
+    "fontSize": 15,
+    "outline": "OUTLINE",
+    "color": [0.45, 0.95, 0.55],
+    "shadowColor": [0.0, 0.1, 0.03, 0.9],
+    "shadowOffset": [0, -1],
+    "scale": 0.78,
+    "alpha": 0.88,
+    "lifetime": 1.15,
+    "rise": 30,
+    "fadeTime": 0.35,
+    "scatter": { "x": 115, "y": 55 },
+    "icon": null,
+    "iconSize": 48,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": ["BEEP", "BOOP", "0101", "ACK!", "+1 BIT", "PING"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "bit_flip_01.ogg",
+      "label": "Bit Flip 0101",
+      "caption": "0101!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "bit_flip_02.ogg",
+      "label": "Mini Beep",
+      "caption": "BEEP!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "ack_click_03.ogg",
+      "label": "Terminal ACK",
+      "caption": "ACK!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "ping_blip_04.ogg",
+      "label": "Echo Ping",
+      "caption": "PING!",
+      "group": "retro80s",
+      "enabledByDefault": true
+    }
+  ]
+}

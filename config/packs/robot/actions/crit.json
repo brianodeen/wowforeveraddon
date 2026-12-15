@@ -1,0 +1,83 @@
+{
+  "spot": "crit",
+  "style": {
+    "font": "pressstart2p",
+    "fontSize": 22,
+    "outline": "THICKOUTLINE",
+    "color": [0.2, 1.0, 0.35],
+    "shadowColor": [0.0, 0.14, 0.04, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.0,
+    "alpha": 1.0,
+    "lifetime": 1.65,
+    "rise": 42,
+    "fadeTime": 0.45,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": "chip.tga"
+  },
+  "texts": [
+    "BEEP BOOP!",
+    "OVERCLOCKED!",
+    "0xDEADBEEF!",
+    "STACK OVERFLOW!",
+    "SUDO SMASH!",
+    "CRIT.EXE"
+  ],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "robot_beep_boop.ogg",
+      "label": "Robot Beep-Boop",
+      "caption": "BEEP BOOP CRIT!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "cpu_overclock.ogg",
+      "label": "CPU Overclock",
+      "caption": "OVERCLOCKED!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "stack_overflow.ogg",
+      "label": "Stack Overflow",
+      "caption": "STACK OVERFLOW!",
+      "color": [0.2, 1.0, 0.8],
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "sudo_crit.ogg",
+      "label": "Sudo Smash",
+      "caption": "SUDO SMASH!",
+      "color": [1.0, 0.85, 0.2],
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "divide_by_zero.ogg",
+      "label": "Divide By Zero",
+      "caption": "DIVIDE BY ZERO!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "dialup_blast.ogg",
+      "label": "56K Data Blast",
+      "caption": "56K BLAST!",
+      "group": "retro80s",
+      "enabledByDefault": true
+    },
+    {
+      "file": "floppy_seek.ogg",
+      "label": "Floppy Drive Seek",
+      "caption": "DISK READ CRIT!",
+      "group": "retro80s",
+      "enabledByDefault": true
+    }
+  ]
+}

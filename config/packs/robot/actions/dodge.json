@@ -1,0 +1,62 @@
+{
+  "spot": "tank",
+  "style": {
+    "font": "pressstart2p",
+    "fontSize": 21,
+    "outline": "THICKOUTLINE",
+    "color": [0.35, 0.82, 1.0],
+    "shadowColor": [0.0, 0.08, 0.2, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 0.92,
+    "alpha": 1.0,
+    "lifetime": 1.45,
+    "rise": 34,
+    "fadeTime": 0.4,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": [
+    "404 NOT FOUND!",
+    "FIREWALL!",
+    "PACKET DROPPED!",
+    "403 FORBIDDEN!"
+  ],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "firewall_block.ogg",
+      "label": "Firewall Block",
+      "caption": "FIREWALL BLOCK!",
+      "tankUse": "parry",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "access_denied.ogg",
+      "label": "403 Forbidden",
+      "caption": "403 FORBIDDEN!",
+      "tankUse": "parry",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "packet_dropped.ogg",
+      "label": "Packet Dropped",
+      "caption": "PACKET DROPPED!",
+      "tankUse": "dodge",
+      "group": "retro80s",
+      "enabledByDefault": true
+    },
+    {
+      "file": "not_found_404.ogg",
+      "label": "404 Evade",
+      "caption": "404 NOT FOUND!",
+      "tankUse": "dodge",
+      "group": "retro80s",
+      "enabledByDefault": true
+    }
+  ]
+}

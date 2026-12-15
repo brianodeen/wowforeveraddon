@@ -1,0 +1,68 @@
+{
+  "spot": "hurt",
+  "style": {
+    "font": "pressstart2p",
+    "fontSize": 23,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.22, 0.18],
+    "shadowColor": [0.22, 0.0, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.02,
+    "alpha": 1.0,
+    "lifetime": 1.7,
+    "rise": 36,
+    "fadeTime": 0.45,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": [
+    "SEGFAULT!",
+    "KERNEL PANIC!",
+    "SYNTAX ERROR!",
+    "404 ARMOR!",
+    "LOW BATTERY!",
+    "BSOD!"
+  ],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "kernel_panic.ogg",
+      "label": "Kernel Panic Buzz",
+      "caption": "KERNEL PANIC!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "syntax_error.ogg",
+      "label": "Syntax Error Beep",
+      "caption": "SYNTAX ERROR!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "low_battery.ogg",
+      "label": "Low Battery Drain",
+      "caption": "LOW BATTERY!",
+      "color": [1.0, 0.65, 0.1],
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "segfault_glitch.ogg",
+      "label": "Segfault Glitch",
+      "caption": "SEGFAULT!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "modem_err_404.ogg",
+      "label": "No Carrier Screech",
+      "caption": "404 ARMOR!",
+      "group": "retro80s",
+      "enabledByDefault": true
+    }
+  ]
+}

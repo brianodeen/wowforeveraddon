@@ -1,0 +1,50 @@
+{
+  "spot": "crit",
+  "enabled": true,
+  "triggerCrits": 3,
+  "triggerWindow": 5.0,
+  "endAfter": 4.0,
+  "baseFps": 18,
+  "fpsStep": 3,
+  "maxFps": 48,
+  "growPerCrit": 0.1,
+  "maxScale": 2.2,
+  "rainbowAfter": 7.0,
+  "sprite": "robot-overclock.tga",
+  "flipbook": { "frames": 16, "cols": 4, "rows": 4, "fps": 18 },
+  "text": "OVERCLOCKED!",
+  "style": {
+    "font": "pressstart2p",
+    "fontSize": 24,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 1.0, 1.0],
+    "shadowColor": [0.0, 0.15, 0.04, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.0,
+    "alpha": 1.0,
+    "lifetime": 4.0,
+    "rise": 0,
+    "fadeTime": 0.3,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": "robot-overclock.tga",
+    "iconSize": 112,
+    "flipbook": { "frames": 16, "cols": 4, "rows": 4, "fps": 18 },
+    "accentIcon": null
+  },
+  "texts": ["OVERCLOCKED!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "robot_overdrive_loop.ogg",
+      "label": "80s Robot Overdrive Loop",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "mainframe_turbo_loop.ogg",
+      "label": "Mainframe Turbo Loop",
+      "group": "retro80s",
+      "enabledByDefault": true
+    }
+  ]
+}

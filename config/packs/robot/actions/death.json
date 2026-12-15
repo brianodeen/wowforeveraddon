@@ -1,0 +1,44 @@
+{
+  "spot": "hurt",
+  "style": {
+    "font": "pressstart2p",
+    "fontSize": 24,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.14, 0.14],
+    "shadowColor": [0.15, 0.0, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.15,
+    "alpha": 1.0,
+    "lifetime": 2.3,
+    "rise": 22,
+    "fadeTime": 0.6,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": null
+  },
+  "texts": [
+    "FATAL EXCEPTION 0E",
+    "SYSTEM HALTED",
+    "NO CARRIER",
+    "BSOD :("
+  ],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "bsod_crash.ogg",
+      "label": "BSOD Freeze Crash",
+      "caption": "FATAL EXCEPTION 0E",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "power_off_down.ogg",
+      "label": "System Power Down",
+      "caption": "SYSTEM HALTED",
+      "group": "retro80s",
+      "enabledByDefault": true
+    }
+  ]
+}

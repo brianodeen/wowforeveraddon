@@ -1,0 +1,41 @@
+{
+  "spot": "crit",
+  "milestones": [100, 500, 1000, 2500, 5000],
+  "repeatEvery": 10000,
+  "textTemplate": "{count} CRITS.EXE!",
+  "scaleBoost": 1.35,
+  "style": {
+    "font": "pressstart2p",
+    "fontSize": 24,
+    "outline": "THICKOUTLINE",
+    "color": [1.0, 0.78, 0.15],
+    "shadowColor": [0.18, 0.1, 0.0, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.0,
+    "alpha": 1.0,
+    "lifetime": 2.4,
+    "rise": 48,
+    "fadeTime": 0.6,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": "chip.tga"
+  },
+  "texts": ["UPGRADE COMPLETE!"],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "boot_fanfare.ogg",
+      "label": "80s BIOS Boot Fanfare",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "upgrade_complete.ogg",
+      "label": "Firmware Upgrade Complete",
+      "group": "retro80s",
+      "enabledByDefault": true
+    }
+  ]
+}

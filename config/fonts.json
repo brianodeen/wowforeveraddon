@@ -2,6 +2,16 @@
   "autoDiscoverFolder": true,
   "fonts": [
     {
+      "id": "pressstart2p",
+      "label": "Press Start 2P (80s 8-Bit)",
+      "path": "Fonts\\FRIZQT__.TTF"
+    },
+    {
+      "id": "vt323",
+      "label": "VT323 (80s CRT Terminal)",
+      "path": "Fonts\\FRIZQT__.TTF"
+    },
+    {
       "id": "frizqt",
       "label": "Friz Quadrata (Default)",
       "path": "Fonts\\FRIZQT__.TTF"

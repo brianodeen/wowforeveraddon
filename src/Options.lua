@@ -262,7 +262,7 @@ local function BuildGeneral(panel)
 				b:GetFontString():SetTextColor(1, on and 1 or GOLD[2], on and 1 or GOLD[3]);
 			end
 		end };
-		local bw = #choices > 4 and 66 or 82;
+		local bw = #choices > 4 and 62 or (#choices == 4 and 76 or 82);
 		for i, p in ipairs(choices) do
 			local b = Button(panel, p.label, bw, function()
 				ns.SetPack(p.id);

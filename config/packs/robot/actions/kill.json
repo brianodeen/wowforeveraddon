@@ -1,0 +1,59 @@
+{
+  "spot": "kill",
+  "style": {
+    "font": "pressstart2p",
+    "fontSize": 24,
+    "outline": "THICKOUTLINE",
+    "color": [0.15, 0.95, 1.0],
+    "shadowColor": [0.0, 0.12, 0.18, 0.95],
+    "shadowOffset": [0, -2],
+    "scale": 1.1,
+    "alpha": 1.0,
+    "lifetime": 1.85,
+    "rise": 46,
+    "fadeTime": 0.5,
+    "scatter": { "x": 0, "y": 0 },
+    "icon": null,
+    "iconSize": 64,
+    "flipbook": null,
+    "accentIcon": "chip.tga"
+  },
+  "texts": [
+    "PROCESS KILLED!",
+    "CTRL+ALT+DEL!",
+    "RM -RF TARGET!",
+    "EXIT CODE 0!",
+    "DELETED!"
+  ],
+  "autoDiscoverFolder": true,
+  "clips": [
+    {
+      "file": "rm_rf_kill.ogg",
+      "label": "RM -RF Wipe",
+      "caption": "RM -RF TARGET!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "process_killed.ogg",
+      "label": "Process Terminated",
+      "caption": "PROCESS KILLED!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "ctrl_alt_del.ogg",
+      "label": "Ctrl+Alt+Del Chord",
+      "caption": "CTRL+ALT+DEL!",
+      "group": "terminal",
+      "enabledByDefault": true
+    },
+    {
+      "file": "shutdown_win.ogg",
+      "label": "Mainframe Shutdown",
+      "caption": "SHUTDOWN -H!",
+      "group": "retro80s",
+      "enabledByDefault": true
+    }
+  ]
+}

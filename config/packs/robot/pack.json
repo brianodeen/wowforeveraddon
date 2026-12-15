@@ -1,0 +1,21 @@
+{
+  "id": "robot",
+  "label": "Robot",
+  "description": "80s computer & robot combat sounds, funny terminal captions, Press Start 2P retro font, and CRT robot streak mode.",
+  "includeInMix": true,
+  "accentColor": [0.2, 1.0, 0.35],
+  "groups": [
+    {
+      "id": "terminal",
+      "label": "Robot & Terminal",
+      "tip": "Beep-boop robot chirps, BIOS tones, and terminal alerts.",
+      "enabledByDefault": true
+    },
+    {
+      "id": "retro80s",
+      "label": "80s Modem & Floppy",
+      "tip": "Dial-up FSK bursts, floppy seeks, and vintage hardware noises.",
+      "enabledByDefault": true
+    }
+  ]
+}

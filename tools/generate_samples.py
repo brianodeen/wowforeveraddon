@@ -154,6 +154,121 @@ def make_streak_star_tga(path: Path) -> None:
     write_tga_rgba(path, w, h, pixels)
 
 
+def make_chip_tga(path: Path) -> None:
+    """64x64 crisp white pixel-art microchip IC with pins (tintable via SetVertexColor)."""
+    w = h = 64
+    grid = 16
+    cell = w // grid
+    pixels: list[tuple[int, int, int, int]] = [(0, 0, 0, 0)] * (w * h)
+
+    def set_block(gx: int, gy: int, alpha: int = 255) -> None:
+        for py in range(gy * cell, (gy + 1) * cell):
+            for px in range(gx * cell, (gx + 1) * cell):
+                pixels[py * w + px] = (255, 255, 255, alpha)
+
+    # Pins on top/bottom/left/right
+    for p in (4, 6, 9, 11):
+        set_block(p, 1, 220)
+        set_block(p, 2, 240)
+        set_block(p, 13, 240)
+        set_block(p, 14, 220)
+        set_block(1, p, 220)
+        set_block(2, p, 240)
+        set_block(13, p, 240)
+        set_block(14, p, 220)
+
+    # Outer IC package frame (3..12)
+    for gy in range(3, 13):
+        for gx in range(3, 13):
+            if gy in (3, 12) or gx in (3, 12):
+                set_block(gx, gy, 255)
+            elif gy in (5, 10) or gx in (5, 10):
+                set_block(gx, gy, 110)
+
+    # Inner silicon die core (6..9)
+    for gy in range(6, 10):
+        for gx in range(6, 10):
+            set_block(gx, gy, 255)
+
+    write_tga_rgba(path, w, h, pixels)
+
+
+def make_robot_overclock_tga(path: Path) -> None:
+    """256x256 4x4 flipbook (16 frames of 64x64) pixel-art CRT robot head."""
+    cols = rows = 4
+    cell = 64
+    grid = 16
+    px_sz = cell // grid
+    w = cols * cell
+    h = rows * cell
+    pixels: list[tuple[int, int, int, int]] = [(0, 0, 0, 0)] * (w * h)
+
+    def paint_cell(frame: int, gx: int, gy: int, r: int, g: int, b: int, a: int) -> None:
+        fc = frame % cols
+        fr = frame // cols
+        x0 = fc * cell + gx * px_sz
+        y0 = fr * cell + gy * px_sz
+        for py in range(y0, y0 + px_sz):
+            for px in range(x0, x0 + px_sz):
+                pixels[py * w + px] = (clamp_byte(r), clamp_byte(g), clamp_byte(b), clamp_byte(a))
+
+    for f in range(16):
+        bounce_y = 1 if (f % 4 == 2) else 0
+        # Sweep scanner eye x from 4..11 and back
+        sweep = f if f < 8 else (15 - f)
+        eye_x = 4 + sweep
+        ant_on = (f % 2 == 0)
+        mouth_lvl = [1, 2, 3, 2, 1, 3, 2, 1][f % 8]
+
+        # Antenna stalk & blinking beacon
+        paint_cell(f, 7, 1 + bounce_y, 200, 220, 210, 255)
+        paint_cell(f, 8, 1 + bounce_y, 200, 220, 210, 255)
+        if ant_on:
+            paint_cell(f, 7, 0 + bounce_y, 255, 255, 160, 255)
+            paint_cell(f, 8, 0 + bounce_y, 255, 255, 160, 255)
+            paint_cell(f, 6, 0 + bounce_y, 180, 255, 180, 120)
+            paint_cell(f, 9, 0 + bounce_y, 180, 255, 180, 120)
+
+        # Ears / side bolts
+        for ey in (5, 6, 7, 8):
+            paint_cell(f, 1, ey + bounce_y, 180, 210, 200, 255)
+            paint_cell(f, 14, ey + bounce_y, 180, 210, 200, 255)
+
+        # CRT Chassis head (x=2..13, y=2..13)
+        for gy in range(2, 14):
+            y = gy + bounce_y
+            if y >= grid:
+                continue
+            for gx in range(2, 14):
+                is_border = gx in (2, 13) or gy in (2, 13)
+                is_visor = (5 <= gy <= 7) and (4 <= gx <= 11)
+                is_mouth = (10 <= gy <= 11) and (4 <= gx <= 11)
+
+                if is_border:
+                    paint_cell(f, gx, y, 220, 255, 230, 255)
+                elif is_visor:
+                    dist = abs(gx - eye_x)
+                    if dist == 0:
+                        paint_cell(f, gx, y, 255, 255, 255, 255)
+                    elif dist == 1:
+                        paint_cell(f, gx, y, 160, 255, 180, 240)
+                    else:
+                        paint_cell(f, gx, y, 30, 75, 45, 220)
+                elif is_mouth:
+                    # Equalizer bars
+                    bar_on = ((gx % 2 == 0) and (gy == 11 or mouth_lvl >= 2)) or (mouth_lvl == 3 and (gx in (6, 7, 8, 9)))
+                    if bar_on:
+                        paint_cell(f, gx, y, 240, 255, 240, 255)
+                    else:
+                        paint_cell(f, gx, y, 25, 65, 35, 210)
+                else:
+                    # Subtle scanline face fill
+                    shade = 105 if (gy % 2 == 0) else 85
+                    paint_cell(f, gx, y, shade, shade + 35, shade + 10, 235)
+
+    write_tga_rgba(path, w, h, pixels)
+
+
 def synth_ogg(path: Path, sample_fn: Callable[[float], float], duration: float) -> None:
     """Synthesize a clean mono Ogg Vorbis clip from a Python waveform function."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -200,11 +315,29 @@ def square_ish(phase: float) -> float:
     return (math.sin(phase) + 0.33 * math.sin(3.0 * phase) + 0.2 * math.sin(5.0 * phase)) * 0.72
 
 
+def pulse(phase: float, duty: float = 0.5) -> float:
+    frac = (phase / (2.0 * math.pi)) % 1.0
+    return 0.85 if frac < duty else -0.85
+
+
+def bitcrush(val: float, levels: int = 8) -> float:
+    return round(val * levels) / levels
+
+
+def det_noise(t: float, rate: float = 12000.0) -> float:
+    """Deterministic white noise stepped at rate Hz (no RNG state needed)."""
+    idx = int(t * rate)
+    x = math.sin(idx * 12.9898 + 78.233) * 43758.5453
+    return (x - math.floor(x)) * 2.0 - 1.0
+
+
 def generate_all() -> None:
     print("Generating TGA textures...")
     make_icon_tga(TEXTURES_DIR / "Icon.tga")
     make_spark_tga(TEXTURES_DIR / "spark.tga")
     make_streak_star_tga(TEXTURES_DIR / "streak-star.tga")
+    make_chip_tga(TEXTURES_DIR / "chip.tga")
+    make_robot_overclock_tga(TEXTURES_DIR / "robot-overclock.tga")
 
     tau = 2.0 * math.pi
 
@@ -214,6 +347,36 @@ def generate_all() -> None:
         f = notes[idx]
         w = square_ish(tau * f * t) if sq else (math.sin(tau * f * t) + 0.35 * math.sin(2.0 * tau * f * t))
         return 0.55 * env_attack_decay(lt, 0.006, decay) * w
+
+    def robot_chirps(t: float, freqs: list[float], step: float, mod_hz: float, decay: float = 9.0) -> float:
+        idx = min(len(freqs) - 1, int(t / step))
+        lt = t - idx * step
+        f = freqs[idx] + 90.0 * math.sin(tau * 18.0 * lt)
+        carrier = pulse(tau * f * t, 0.35)
+        ring = 0.65 + 0.35 * math.sin(tau * mod_hz * t)
+        return 0.55 * env_attack_decay(lt, 0.003, decay) * bitcrush(carrier * ring, 10)
+
+    def fsk_modem(t: float, baud: float, f0: float, f1: float, noise_mix: float = 0.22) -> float:
+        bit_idx = int(t * baud)
+        bit = ((bit_idx * 1103515245 + 12345) >> 16) & 1
+        f = f1 if bit else f0
+        tone = math.sin(tau * f * t)
+        return bitcrush((1.0 - noise_mix) * tone + noise_mix * det_noise(t, 8000.0), 12)
+
+    def robot_loop(t: float, bass_notes: list[float], lead_notes: list[float], duty: float) -> float:
+        # 120 BPM -> 0.125s per 16th-note step; 4.0s loop = 32 steps (2 bars)
+        step_dur = 0.125
+        step = int(t / step_dur) % 32
+        lt = t - int(t / step_dur) * step_dur
+        bf = bass_notes[step % len(bass_notes)]
+        lf = lead_notes[step % len(lead_notes)]
+        bass = pulse(tau * bf * t, 0.25) * env_attack_decay(lt, 0.003, 9.0) * 0.42
+        lead = pulse(tau * lf * t, duty) * env_attack_decay(lt, 0.004, 7.0) * 0.32
+        # Kick on beats (step % 4 == 0) + crisp hi-hat on offbeats (step % 2 == 1)
+        kick = (math.sin(tau * (135.0 * math.exp(-lt * 22.0) + 42.0) * lt) * math.exp(-lt * 24.0) * 0.55) if (step % 4 == 0) else 0.0
+        hat = (det_noise(t, 16000.0) * math.exp(-lt * 45.0) * 0.18) if (step % 2 == 1) else 0.0
+        fade = min(1.0, t / 0.03) * min(1.0, (4.0 - t) / 0.03)
+        return fade * bitcrush(bass + lead + kick + hat, 14)
 
     # (relative path under assets/sounds, waveform function, duration_s)
     clips: list[tuple[str, Callable[[float], float], float]] = [
@@ -310,6 +473,120 @@ def generate_all() -> None:
              tau * ([440, 554.37, 659.25, 880][int(t * 8) % 4]) * t
          ),
          3.00),
+
+        # Robot / 80s Computer pack
+        ("robot/crit/robot_beep_boop.ogg",
+         lambda t: robot_chirps(t, [680, 960, 540, 1240], 0.085, 95.0, 10.0),
+         0.36),
+        ("robot/crit/cpu_overclock.ogg",
+         lambda t: 0.55 * env_attack_decay(t, 0.004, 5.5) * bitcrush(pulse(tau * (330 + 1450 * t) * t, 0.25) * (0.7 + 0.3 * math.sin(tau * 120 * t)), 10),
+         0.38),
+        ("robot/crit/stack_overflow.ogg",
+         lambda t: robot_chirps(t, [440, 587.33, 880, 1174.66, 1760], 0.068, 140.0, 11.0),
+         0.38),
+        ("robot/crit/sudo_crit.ogg",
+         lambda t: arp(t, [523.25, 783.99, 1046.5, 1567.98], 0.075, 8.0, sq=True) * (0.75 + 0.25 * math.sin(tau * 85 * t)),
+         0.40),
+        ("robot/crit/divide_by_zero.ogg",
+         lambda t: 0.55 * env_attack_decay(t, 0.003, 6.5) * bitcrush(pulse(tau * (1320 - 650 * t + 140 * math.sin(tau * 28 * t)) * t, 0.5), 8),
+         0.38),
+        ("robot/crit/dialup_blast.ogg",
+         lambda t: 0.5 * env_attack_decay(t, 0.006, 4.5) * fsk_modem(t, 38.0, 1200.0, 2250.0, 0.24),
+         0.44),
+        ("robot/crit/floppy_seek.ogg",
+         lambda t: 0.65 * env_attack_decay(t % 0.065, 0.001, 32.0) * env_attack_decay(t, 0.002, 3.0) * bitcrush(pulse(tau * (160 + 90 * (int(t / 0.065) % 3)) * t, 0.3) + 0.35 * det_noise(t, 4000.0), 8),
+         0.39),
+
+        ("robot/small/bit_flip_01.ogg",
+         lambda t: robot_chirps(t, [880, 1320], 0.06, 110.0, 16.0),
+         0.14),
+        ("robot/small/bit_flip_02.ogg",
+         lambda t: 0.5 * env_attack_decay(t, 0.002, 18.0) * bitcrush(pulse(tau * 1046.5 * t, 0.25), 8),
+         0.15),
+        ("robot/small/ack_click_03.ogg",
+         lambda t: 0.55 * env_attack_decay(t, 0.001, 24.0) * bitcrush(pulse(tau * 1480 * t, 0.5) + 0.3 * det_noise(t, 6000.0), 6),
+         0.12),
+        ("robot/small/ping_blip_04.ogg",
+         lambda t: 0.5 * env_attack_decay(t, 0.002, 16.0) * math.sin(tau * (980 + 420 * t) * t) * (0.75 + 0.25 * math.sin(tau * 180 * t)),
+         0.16),
+
+        ("robot/hurt/kernel_panic.ogg",
+         lambda t: 0.58 * env_attack_decay(t, 0.003, 5.5) * bitcrush(pulse(tau * (150 + 45 * (1 if int(t * 18) % 2 == 0 else -1)) * t, 0.5) * (0.65 + 0.35 * math.sin(tau * 55 * t)), 8),
+         0.44),
+        ("robot/hurt/syntax_error.ogg",
+         lambda t: robot_chirps(t, [440, 293.66, 196.0], 0.12, 65.0, 9.0),
+         0.40),
+        ("robot/hurt/low_battery.ogg",
+         lambda t: 0.55 * env_attack_decay(t, 0.005, 4.0) * bitcrush(pulse(tau * (520 * math.exp(-t * 2.2)) * t, 0.35), 8),
+         0.48),
+        ("robot/hurt/segfault_glitch.ogg",
+         lambda t: 0.55 * env_attack_decay(t, 0.002, 6.0) * bitcrush(pulse(tau * (220 + 600 * (((int(t * 26) * 7) % 5) / 5.0)) * t, 0.5) + 0.25 * det_noise(t, 5000.0), 6),
+         0.42),
+        ("robot/hurt/modem_err_404.ogg",
+         lambda t: 0.52 * env_attack_decay(t, 0.005, 4.5) * fsk_modem(t, 22.0, 480.0, 940.0, 0.38),
+         0.46),
+
+        ("robot/kill/rm_rf_kill.ogg",
+         lambda t: 0.52 * env_attack_decay(t, 0.004, 3.8) * (arp(t, [659.25, 523.25, 783.99, 1046.5], 0.10, 7.0, sq=True) + 0.25 * pulse(tau * 130.81 * t, 0.25)),
+         0.68),
+        ("robot/kill/process_killed.ogg",
+         lambda t: robot_chirps(t, [880, 783.99, 1046.5, 1318.51], 0.11, 120.0, 6.5),
+         0.58),
+        ("robot/kill/ctrl_alt_del.ogg",
+         lambda t: arp(t, [523.25, 659.25, 1046.5], 0.13, 4.5, sq=True) * (0.8 + 0.2 * math.sin(tau * 90 * t)),
+         0.62),
+        ("robot/kill/shutdown_win.ogg",
+         lambda t: arp(t, [1046.5, 783.99, 659.25, 523.25], 0.14, 4.0, sq=False) * 0.9 + 0.15 * pulse(tau * 261.63 * t, 0.25) * env_attack_decay(t, 0.01, 3.5),
+         0.72),
+
+        ("robot/dodge/firewall_block.ogg",
+         lambda t: 0.55 * env_attack_decay(t, 0.002, 10.0) * bitcrush(pulse(tau * 987.77 * t, 0.5) * (0.65 + 0.35 * math.sin(tau * 170 * t)), 8),
+         0.28),
+        ("robot/dodge/access_denied.ogg",
+         lambda t: robot_chirps(t, [587.33, 440.0], 0.11, 75.0, 10.0),
+         0.26),
+        ("robot/dodge/packet_dropped.ogg",
+         lambda t: 0.55 * env_attack_decay(t, 0.003, 12.0) * bitcrush(pulse(tau * (980 - 620 * t) * t, 0.25), 8),
+         0.24),
+        ("robot/dodge/not_found_404.ogg",
+         lambda t: robot_chirps(t, [740, 1110, 880], 0.075, 115.0, 12.0),
+         0.25),
+
+        ("robot/death/bsod_crash.ogg",
+         lambda t: 0.55 * env_attack_decay(t, 0.005, 2.2) * bitcrush(
+             (pulse(tau * (320 - 190 * min(1.0, t / 0.5)) * t, 0.5) if t < 0.55 else pulse(tau * (110 + 18 * (int(t * 20) % 2)) * t, 0.5)) * (0.7 + 0.3 * math.sin(tau * 45 * t)),
+             7
+         ),
+         1.05),
+        ("robot/death/power_off_down.ogg",
+         lambda t: 0.58 * env_attack_decay(t, 0.008, 2.4) * bitcrush(pulse(tau * max(40.0, 440.0 * math.exp(-t * 2.8)) * t, 0.35), 9),
+         1.00),
+
+        ("robot/milestone/boot_fanfare.ogg",
+         lambda t: arp(t, [523.25, 659.25, 783.99, 1046.5, 1318.51], 0.13, 3.8, sq=True) * (0.82 + 0.18 * math.sin(tau * 105 * t)),
+         0.92),
+        ("robot/milestone/upgrade_complete.ogg",
+         lambda t: robot_chirps(t, [587.33, 739.99, 880.0, 1174.66, 1479.98], 0.13, 125.0, 5.0),
+         0.88),
+
+        ("robot/streak/robot_overdrive_loop.ogg",
+         lambda t: robot_loop(
+             t,
+             [110.0, 110.0, 164.81, 110.0, 130.81, 130.81, 196.0, 146.83],
+             [440.0, 523.25, 659.25, 523.25, 440.0, 659.25, 880.0, 659.25,
+              392.0, 493.88, 587.33, 493.88, 523.25, 659.25, 783.99, 880.0],
+             0.30,
+         ),
+         4.00),
+        ("robot/streak/mainframe_turbo_loop.ogg",
+         lambda t: robot_loop(
+             t,
+             [130.81, 130.81, 196.0, 130.81, 146.83, 146.83, 220.0, 164.81],
+             [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 523.25, 659.25,
+              587.33, 739.99, 880.0, 1174.66, 880.0, 739.99, 587.33, 783.99],
+             0.50,
+         ),
+         4.00),
     ]
 
     print(f"Generating {len(clips)} placeholder .ogg clips via ffmpeg...")

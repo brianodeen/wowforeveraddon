@@ -128,8 +128,9 @@ def validate_config(force_direct: bool = False) -> tuple[dict, dict, list[dict],
     else:
         packs_dir_items = sorted([p for p in packs_dir.iterdir() if p.is_dir()])
 
-    # Keep 'default' pack first if present
-    packs_dir_items.sort(key=lambda p: (0 if p.name == "default" else 1, p.name))
+    # Keep configured defaultPack (or 'default') first if present
+    default_pack = str(addon.get("defaultPack") or "default")
+    packs_dir_items.sort(key=lambda p: (0 if p.name == default_pack else 1, p.name))
 
     packs: list[dict] = []
     seen_pack_ids: set[str] = set()
@@ -564,13 +565,20 @@ def copy_assets_and_src(addon: dict, fonts_cfg: dict, used_textures: list[str], 
     for tex in used_textures:
         shutil.copy2(ASSETS_DIR / "textures" / tex, tex_out / tex)
 
-    # Custom fonts
+    # Custom fonts and their license files (e.g. OFL-*.txt)
     font_files = [f["assetFile"] for f in fonts_cfg["fonts"] if f.get("assetFile")]
+    fonts_src_dir = ASSETS_DIR / "fonts"
+    license_files = [
+        p.name for p in sorted(fonts_src_dir.iterdir())
+        if p.is_file() and (p.name.upper().startswith("OFL") or "LICENSE" in p.name.upper())
+    ] if fonts_src_dir.exists() else []
     if font_files:
         fonts_out = out_addon_dir / "fonts"
         fonts_out.mkdir(parents=True, exist_ok=True)
         for ff in font_files:
-            shutil.copy2(ASSETS_DIR / "fonts" / ff, fonts_out / ff)
+            shutil.copy2(fonts_src_dir / ff, fonts_out / ff)
+        for lf in license_files:
+            shutil.copy2(fonts_src_dir / lf, fonts_out / lf)
 
     # Lua source files
     for src_file in sorted(SRC_DIR.glob("*.lua")):
